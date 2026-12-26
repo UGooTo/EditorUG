@@ -86,7 +86,7 @@ export function markdownToHtml(md: string): string {
     // Bold
     let processed = line.replace(/\*\*(.+?)\*\*/g, '<strong style="font-weight:700;">$1</strong>')
     // Inline code
-    processed = processed.replace(/`([^`]+)`/g, '<code style="background:#F1F5F9;color:#1E40AF;padding:1px 4px;border-radius:3px;font-size:12px;">$1</code>')
+    processed = processed.replace(/`([^`]+)`/g, '<code style="background:#F3F4F6;color:#DC2626;padding:1px 4px;border-radius:3px;font-size:12px;">$1</code>')
 
     html += `<p style="font-size:14px;color:#374151;line-height:1.7;margin:4px 0;">${processed}</p>`
   }

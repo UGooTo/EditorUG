@@ -1,0 +1,76 @@
+name: Release Desktop Builds
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.2.0)'
+        required: false
+
+jobs:
+  publish-tauri:
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: 'macos-latest'
+            args: '--target universal-apple-darwin'
+          - platform: 'windows-latest'
+            args: ''
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Add macOS universal targets
+        if: matrix.platform == 'macos-latest'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build and publish (Tauri)
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag || 'v0.2.0' }}
+          releaseName: 'EditorUG __VERSION__'
+          releaseBody: |
+            ## EditorUG __VERSION__
+
+            ### 主要更新
+            - ⌨️ 中间 Markdown 编辑器升级为 Editor.md（实时预览 / 工具栏 / 全屏 / 搜索 / 代码折叠）
+            - 🪟 三栏可拖拽布局：拖动分隔条调整宽度，双击恢复默认，宽度自动记忆
+            - 📤 「发送到飞书文档」：OAuth 登录、自动创建云文档、图片上传，未登录弹出登录引导
+            - 🎨 6 套内置主题恢复原风格 + 新增第 7 套 EditorUG 蓝
+            - 🖥️ 图标高清多分辨率重建，移除毛玻璃模糊，界面更清晰
+            - 🚀 Windows 首次启动自动创建桌面快捷方式
+
+            ### 下载
+            - Windows：`*_x64-setup.exe` / `*_x64_en-US.msi` / 便携版 `.exe`
+            - macOS：`*_universal.dmg`（未签名，首次打开请右键 → 打开）
+
+            完整使用说明见仓库 README。
+          releaseDraft: false
+          prerelease: false
+          args: ${{ matrix.args }}

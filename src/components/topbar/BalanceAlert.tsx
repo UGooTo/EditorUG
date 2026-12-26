@@ -39,11 +39,11 @@ export function BalanceAlert() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/30 pt-[15vh]"
+      className="fixed inset-0 z-[70] flex items-start justify-center bg-slate-900/35 backdrop-blur-[3px] pt-[14vh]"
       onClick={() => setShow(false, '')}
     >
       <div
-        className="ml-8 w-[420px] self-start rounded-2xl border border-app-border bg-app-surface p-6 shadow-xl"
+        className="ml-8 w-[420px] self-start dialog-card p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-1 flex items-center justify-between">

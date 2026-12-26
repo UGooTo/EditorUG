@@ -115,23 +115,23 @@ export function ApiKeyDialog() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30" onClick={() => setShow(false)}>
+    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/35 backdrop-blur-[3px]" onClick={() => setShow(false)}>
       <div
-        className="max-h-[88vh] w-[500px] overflow-y-auto rounded-2xl bg-app-surface p-6 shadow-xl"
+        className="dialog-card max-h-[88vh] w-[520px] overflow-y-auto p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-base font-medium text-app-text">API 配置 · {provider.name}</h2>
+          <h2 className="text-[15px] font-semibold tracking-tight text-app-text">API 配置 <span className="ml-1.5 text-[11px] font-medium text-app-text-tertiary">· {provider.name}</span></h2>
           <button
             onClick={() => setShow(false)}
-            className="text-app-text-tertiary transition hover:text-app-text"
+            className="flex h-7 w-7 items-center justify-center rounded-lg text-app-text-tertiary transition hover:bg-app-hover hover:text-app-text"
           >
             ✕
           </button>
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-lg border border-app-border bg-app-hover px-3 py-2 text-[10px] leading-relaxed text-app-text-secondary">
+          <div className="rounded-[12px] border px-3.5 py-2.5 text-[11px] leading-relaxed text-app-text-secondary" style={{ borderColor: "var(--app-border)", background: "var(--app-hover)" }}>
             鱼骨API 中转站：<span className="font-mono">https://api.ugooto-ai.com</span>
             ，一个 Key 同时用于<strong>文本处理</strong>与<strong>AI 配图</strong>。填入 Key
             后点「拉取模型库」，文本模型与生图模型会分别自动分类。
@@ -147,18 +147,18 @@ export function ApiKeyDialog() {
                 onChange={(e) => setInputKey(e.target.value)}
                 onBlur={handleKeyBlur}
                 placeholder="输入鱼骨API的 Key（sk-...）"
-                className="flex-1 rounded-lg border border-app-border bg-app-surface px-3 py-2 text-xs text-app-text outline-none focus:border-app-accent"
+                className="input-base flex-1 font-mono text-[12px]"
               />
               <button
                 onClick={() => setShowKey(!showKey)}
-                className="rounded-lg border border-app-border px-3 py-2 text-xs text-app-text-secondary hover:bg-app-hover"
+                className="btn btn-secondary"
               >
                 {showKey ? '隐藏' : '显示'}
               </button>
               <button
                 onClick={() => void loadCatalog(inputKey.trim())}
                 disabled={loading || !inputKey.trim()}
-                className="shrink-0 rounded-lg border border-app-border px-3 py-2 text-xs font-medium text-app-text-secondary transition hover:bg-app-hover hover:text-app-text disabled:opacity-40"
+                className="btn btn-secondary shrink-0"
                 title="从鱼骨API 拉取可用模型并按文本/生图自动分类"
               >
                 {loading ? '拉取中…' : '拉取模型库'}
@@ -187,14 +187,14 @@ export function ApiKeyDialog() {
                 value={textModel}
                 onChange={(e) => setTextModel(e.target.value)}
                 placeholder="模型名，如 deepseek-v4-flash"
-                className="w-full rounded-lg border border-app-border bg-app-surface px-3 py-2 font-mono text-xs text-app-text outline-none focus:border-app-accent"
+                className="input-base font-mono text-[12px]"
               />
             ) : (
               <select
                 value={textModel}
                 onChange={(e) => setTextModel(e.target.value)}
                 disabled={textModels.length === 0}
-                className="w-full rounded-lg border border-app-border bg-app-surface px-3 py-2 font-mono text-xs text-app-text outline-none focus:border-app-accent disabled:opacity-50"
+                className="input-base font-mono text-[12px] disabled:opacity-50"
               >
                 {textModels.length === 0 && <option value={textModel}>{textModel || '请先拉取模型库'}</option>}
                 {textModels.map((m) => (
@@ -231,14 +231,14 @@ export function ApiKeyDialog() {
                 value={imageModel}
                 onChange={(e) => setImageModel(e.target.value)}
                 placeholder="模型名，如 doubao-seedream-4-0-250828"
-                className="w-full rounded-lg border border-app-border bg-app-surface px-3 py-2 font-mono text-xs text-app-text outline-none focus:border-app-accent"
+                className="input-base font-mono text-[12px]"
               />
             ) : (
               <select
                 value={imageModel}
                 onChange={(e) => setImageModel(e.target.value)}
                 disabled={imageModels.length === 0}
-                className="w-full rounded-lg border border-app-border bg-app-surface px-3 py-2 font-mono text-xs text-app-text outline-none focus:border-app-accent disabled:opacity-50"
+                className="input-base font-mono text-[12px] disabled:opacity-50"
               >
                 {imageModels.length === 0 && (
                   <option value={imageModel}>{imageModel || '请先拉取模型库'}</option>
@@ -302,14 +302,14 @@ export function ApiKeyDialog() {
         <div className="mt-5 flex justify-end gap-2">
           <button
             onClick={() => setShow(false)}
-            className="rounded-lg border border-app-border px-4 py-2 text-xs text-app-text-secondary hover:bg-app-hover"
+            className="btn btn-secondary"
           >
             取消
           </button>
           <button
             onClick={handleSave}
             disabled={!inputKey.trim() && !apiKey}
-            className="rounded-lg bg-app-accent px-4 py-2 text-xs font-medium text-white hover:opacity-90 disabled:opacity-30"
+            className="btn btn-primary disabled:opacity-30"
           >
             保存
           </button>

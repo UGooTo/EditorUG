@@ -1,6 +1,6 @@
-# 公众号排版组件库 —— 雾蓝简白（Zen）
+# 公众号排版组件库 —— 空境简白（Zen）
 
-> **使用说明**：本组件库为「雾蓝简白」主题，所有组件使用**内联样式**，可直接复制粘贴到微信公众号编辑器。
+> **使用说明**：本组件库为「空境简白」主题，所有组件使用**内联样式**，可直接复制粘贴到微信公众号编辑器。
 >
 > **设计风格**：极简超大留白 + 东方禅意气质、衬线大字金句、细线分层、几乎无色块。靠留白和 1px 细线建立层次，克制、沉静、高级。
 >
@@ -20,16 +20,16 @@
 ## 设计变量速查表
 
 ```
-主色调（墨绿）：    #1E40AF（点缀/强调专用，克制使用）
-标题色：            #0F172A（近黑，衬线大字）
-正文色：            #475569（中深灰）
-辅助文字色：        #94A3B8（小字/说明/署名）
-细线色：            #DBEAFE（1px 分隔线，贯穿全文）
+主色调（墨绿）：    #4A5D52（点缀/强调专用，克制使用）
+标题色：            #2B2B2B（近黑，衬线大字）
+正文色：            #525252（中深灰）
+辅助文字色：        #A3A3A3（小字/说明/署名）
+细线色：            #E8E8E8（1px 分隔线，贯穿全文）
 底色：              #FFFFFF（纯白）
-下划线标记色：      #93C5FD（低饱和墨绿，正文关键词专用）
-荧光笔色：          #BFDBFE（极浅墨绿，底部半高亮，偶尔用）
-标签底色：          #F4F8FF（极浅墨绿底，胶囊标签用）
-标签文字色：        #1E3A8A（深墨绿，胶囊标签文字）
+下划线标记色：      #B5C8BC（低饱和墨绿，正文关键词专用）
+荧光笔色：          #D6E4DC（极浅墨绿，底部半高亮，偶尔用）
+标签底色：          #EEF3F0（极浅墨绿底，胶囊标签用）
+标签文字色：        #3D5046（深墨绿，胶囊标签文字）
 
 正文字号：          15px
 行高：              1.9
@@ -47,7 +47,7 @@
 ## 组件 1 全局容器
 
 ```html
-<section style="max-width: 677px;margin: 0 auto;background: #FFFFFF;font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;color: #475569;line-height: 1.9;letter-spacing: 0.3px;overflow-x: hidden;">
+<section style="max-width: 677px;margin: 0 auto;background: #FFFFFF;font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;color: #525252;line-height: 1.9;letter-spacing: 0.3px;overflow-x: hidden;">
 
   <!-- 所有组件放在这里 -->
 
@@ -58,14 +58,14 @@
 
 ## 组件 2 开头引言卡片（纯白 + 居中细线上下边 + 衬线大字金句）
 
-> 纯白底，上下各一条 1px 细线（`#DBEAFE`），衬线字体大字金句居中，右下署名。无边框、无阴影、无色块——完全靠留白和细线传递气质。
+> 纯白底，上下各一条 1px 细线（`#E8E8E8`），衬线字体大字金句居中，右下署名。无边框、无阴影、无色块——完全靠留白和细线传递气质。
 
 ```html
-<section style="margin: 32px 16px 48px;padding: 40px 24px;border-top: 1px solid #DBEAFE;border-bottom: 1px solid #DBEAFE;text-align: center;">
-  <p style="font-family: 'Noto Serif SC', Georgia, 'Times New Roman', serif;font-size: 19px;font-weight: 600;color: #0F172A;margin: 0 0 28px;line-height: 1.85;letter-spacing: 0.8px;">
+<section style="margin: 32px 16px 48px;padding: 40px 24px;border-top: 1px solid #E8E8E8;border-bottom: 1px solid #E8E8E8;text-align: center;">
+  <p style="font-family: 'Noto Serif SC', Georgia, 'Times New Roman', serif;font-size: 19px;font-weight: 600;color: #2B2B2B;margin: 0 0 28px;line-height: 1.85;letter-spacing: 0.8px;">
     <span leaf="">这里放开篇金句，衬线字体自带书卷气，</span><span leaf="">留白让文字自己呼吸。</span>
   </p>
-  <p style="font-size: 12px;color: #94A3B8;margin: 0;letter-spacing: 1.5px;">
+  <p style="font-size: 12px;color: #A3A3A3;margin: 0;letter-spacing: 1.5px;">
     <span leaf="">—— 作者名（按文章作者/主题而定）</span>
   </p>
 </section>
@@ -81,22 +81,22 @@
 
 ```html
 <section style="padding: 0 16px 48px;">
-  <p style="font-size: 11px;color: #94A3B8;margin: 0 0 20px;letter-spacing: 2px;text-transform: uppercase;">
+  <p style="font-size: 11px;color: #A3A3A3;margin: 0 0 20px;letter-spacing: 2px;text-transform: uppercase;">
     <span leaf="">本文脉络</span>
   </p>
-  <section style="border-top: 1px solid #DBEAFE;">
+  <section style="border-top: 1px solid #E8E8E8;">
     <section style="display: flex;">
-      <section style="flex: 1;padding: 18px 12px 18px 0;border-bottom: 1px solid #DBEAFE;border-right: 1px solid #DBEAFE;margin-right: 16px;">
-        <p style="font-size: 11px;color: #1E40AF;font-weight: 600;margin: 0 0 6px;letter-spacing: 1px;"><span leaf="">01</span></p>
-        <p style="font-size: 13px;color: #0F172A;margin: 0;font-weight: 500;line-height: 1.5;"><span leaf="">第一个要点</span></p>
+      <section style="flex: 1;padding: 18px 12px 18px 0;border-bottom: 1px solid #E8E8E8;border-right: 1px solid #E8E8E8;margin-right: 16px;">
+        <p style="font-size: 11px;color: #4A5D52;font-weight: 600;margin: 0 0 6px;letter-spacing: 1px;"><span leaf="">01</span></p>
+        <p style="font-size: 13px;color: #2B2B2B;margin: 0;font-weight: 500;line-height: 1.5;"><span leaf="">第一个要点</span></p>
       </section>
-      <section style="flex: 1;padding: 18px 12px 18px 0;border-bottom: 1px solid #DBEAFE;border-right: 1px solid #DBEAFE;margin-right: 16px;">
-        <p style="font-size: 11px;color: #1E40AF;font-weight: 600;margin: 0 0 6px;letter-spacing: 1px;"><span leaf="">02</span></p>
-        <p style="font-size: 13px;color: #0F172A;margin: 0;font-weight: 500;line-height: 1.5;"><span leaf="">第二个要点</span></p>
+      <section style="flex: 1;padding: 18px 12px 18px 0;border-bottom: 1px solid #E8E8E8;border-right: 1px solid #E8E8E8;margin-right: 16px;">
+        <p style="font-size: 11px;color: #4A5D52;font-weight: 600;margin: 0 0 6px;letter-spacing: 1px;"><span leaf="">02</span></p>
+        <p style="font-size: 13px;color: #2B2B2B;margin: 0;font-weight: 500;line-height: 1.5;"><span leaf="">第二个要点</span></p>
       </section>
-      <section style="flex: 1;padding: 18px 0 18px 0;border-bottom: 1px solid #DBEAFE;">
-        <p style="font-size: 11px;color: #1E40AF;font-weight: 600;margin: 0 0 6px;letter-spacing: 1px;"><span leaf="">03</span></p>
-        <p style="font-size: 13px;color: #0F172A;margin: 0;font-weight: 500;line-height: 1.5;"><span leaf="">第三个要点</span></p>
+      <section style="flex: 1;padding: 18px 0 18px 0;border-bottom: 1px solid #E8E8E8;">
+        <p style="font-size: 11px;color: #4A5D52;font-weight: 600;margin: 0 0 6px;letter-spacing: 1px;"><span leaf="">03</span></p>
+        <p style="font-size: 13px;color: #2B2B2B;margin: 0;font-weight: 500;line-height: 1.5;"><span leaf="">第三个要点</span></p>
       </section>
     </section>
   </section>
@@ -111,7 +111,7 @@
 
 ```html
 <section style="padding: 0 16px;">
-  <section style="height: 1px;background: #DBEAFE;margin: 64px 0 0;">
+  <section style="height: 1px;background: #E8E8E8;margin: 64px 0 0;">
     <span leaf=""><br></span>
   </section>
 </section>
@@ -125,13 +125,13 @@
 
 ```html
 <section style="margin-top: 64px;margin-bottom: 32px;padding: 0 16px;">
-  <p style="font-size: 10px;color: #1E40AF;font-weight: 600;letter-spacing: 4px;margin: 0 0 10px;text-transform: uppercase;">
+  <p style="font-size: 10px;color: #4A5D52;font-weight: 600;letter-spacing: 4px;margin: 0 0 10px;text-transform: uppercase;">
     <span leaf="">01 · CHAPTER ONE</span>
   </p>
-  <h3 style="font-family: 'Noto Serif SC', Georgia, 'Times New Roman', serif;font-size: 22px;font-weight: 700;color: #0F172A;margin: 0 0 16px;letter-spacing: 0.5px;line-height: 1.4;">
+  <h3 style="font-family: 'Noto Serif SC', Georgia, 'Times New Roman', serif;font-size: 22px;font-weight: 700;color: #2B2B2B;margin: 0 0 16px;letter-spacing: 0.5px;line-height: 1.4;">
     <span leaf="">中文章节大标题</span>
   </h3>
-  <section style="width: 40px;height: 2px;background: #1E40AF;">
+  <section style="width: 40px;height: 2px;background: #4A5D52;">
     <span leaf=""><br></span>
   </section>
 
@@ -143,7 +143,7 @@
 **结语章节变体**（编号改 ∞，英文改 POSTSCRIPT）：
 
 ```html
-<p style="font-size: 10px;color: #1E40AF;font-weight: 600;letter-spacing: 4px;margin: 0 0 10px;text-transform: uppercase;">
+<p style="font-size: 10px;color: #4A5D52;font-weight: 600;letter-spacing: 4px;margin: 0 0 10px;text-transform: uppercase;">
   <span leaf="">∞ · POSTSCRIPT</span>
 </p>
 ```
@@ -157,7 +157,7 @@
 **基础段落**：
 
 ```html
-<p style="margin-bottom: 26px;font-size: 15px;line-height: 1.9;text-align: justify;color: #475569;padding: 0 16px;">
+<p style="margin-bottom: 26px;font-size: 15px;line-height: 1.9;text-align: justify;color: #525252;padding: 0 16px;">
   <span leaf="">正文内容，15px 字号，1.9 倍行高，两端对齐。段落间距 26px+，字里行间充满呼吸感。</span>
 </p>
 ```
@@ -165,9 +165,9 @@
 **带关键词下划线标记的段落**（推荐默认使用）：
 
 ```html
-<p style="margin-bottom: 26px;font-size: 15px;line-height: 1.9;text-align: justify;color: #475569;padding: 0 16px;">
+<p style="margin-bottom: 26px;font-size: 15px;line-height: 1.9;text-align: justify;color: #525252;padding: 0 16px;">
   <span leaf="">正文内容的前半部分，引出核心概念，</span>
-  <span style="border-bottom: 1.5px solid #93C5FD;font-weight: 500;"><span leaf="">这是需要强调的关键语句</span></span>
+  <span style="border-bottom: 1.5px solid #B5C8BC;font-weight: 500;"><span leaf="">这是需要强调的关键语句</span></span>
   <span leaf="">，后半部分继续阐述。</span>
 </p>
 ```
@@ -176,7 +176,7 @@
 - 每段选 1~3 个关键短语加下划线，**不要整段都标**
 - 优先标记：核心观点、结论性判断、关键数据、专有名词
 - 标记的词组长度建议 4~15 个字
-- 下划线色为低饱和墨绿 `#93C5FD`，非常克制，不喧宾夺主
+- 下划线色为低饱和墨绿 `#B5C8BC`，非常克制，不喧宾夺主
 
 ---
 
@@ -196,12 +196,12 @@
 
 普通加粗（默认）：
 ```html
-<strong style="color: #0F172A;"><span leaf="">普通加粗强调</span></strong>
+<strong style="color: #2B2B2B;"><span leaf="">普通加粗强调</span></strong>
 ```
 
 墨绿加粗（仅限关键锚点）：
 ```html
-<strong style="color: #1E40AF;"><span leaf="">墨绿加粗，仅用于核心概念/步骤/CTA</span></strong>
+<strong style="color: #4A5D52;"><span leaf="">墨绿加粗，仅用于核心概念/步骤/CTA</span></strong>
 ```
 
 ### 7b. 浅墨绿底深字标签
@@ -209,7 +209,7 @@
 > 极浅墨绿底 + 深墨绿字，低调不刺眼。用于核心概念（每篇 2~4 个）。
 
 ```html
-<span style="background: #F4F8FF;color: #1E3A8A;padding: 2px 6px;border-radius: 2px;font-weight: 600;font-size: 14px;"><span leaf="">关键词标签</span></span>
+<span style="background: #EEF3F0;color: #3D5046;padding: 2px 6px;border-radius: 2px;font-weight: 600;font-size: 14px;"><span leaf="">关键词标签</span></span>
 ```
 
 ### 7c. 留空（本风格不设此变体，保持克制）
@@ -218,30 +218,30 @@
 
 ### 7d. 低饱和墨绿下划线 —— 最常用
 
-> **本风格的标志性标记方式**。颜色为低饱和墨绿 `#93C5FD`，1.5px 实线，温和克制，适合高频使用。
+> **本风格的标志性标记方式**。颜色为低饱和墨绿 `#B5C8BC`，1.5px 实线，温和克制，适合高频使用。
 
 ```html
-<span style="border-bottom: 1.5px solid #93C5FD;font-weight: 500;"><span leaf="">下划线标记的关键词</span></span>
+<span style="border-bottom: 1.5px solid #B5C8BC;font-weight: 500;"><span leaf="">下划线标记的关键词</span></span>
 ```
 
 **在段落中的实际效果**：
 
 ```html
-<p style="margin-bottom: 26px;font-size: 15px;line-height: 1.9;text-align: justify;color: #475569;padding: 0 16px;">
+<p style="margin-bottom: 26px;font-size: 15px;line-height: 1.9;text-align: justify;color: #525252;padding: 0 16px;">
   <span leaf="">这个时代的竞争，拼的不是速度，而是</span>
-  <span style="border-bottom: 1.5px solid #93C5FD;font-weight: 500;"><span leaf="">深度思考的能力</span></span>
+  <span style="border-bottom: 1.5px solid #B5C8BC;font-weight: 500;"><span leaf="">深度思考的能力</span></span>
   <span leaf="">。真正的高手，往往在别人仰望风口时，已经悄悄</span>
-  <span style="border-bottom: 1.5px solid #93C5FD;font-weight: 500;"><span leaf="">找到了下一片旷野</span></span>
+  <span style="border-bottom: 1.5px solid #B5C8BC;font-weight: 500;"><span leaf="">找到了下一片旷野</span></span>
   <span leaf="">。</span>
 </p>
 ```
 
 ### 7e. 极浅墨绿荧光笔效果
 
-> 底部 40% 极浅浅蓝色高亮，偶尔用于长句强调，仍保持克制。
+> 底部 40% 极浅绿色高亮，偶尔用于长句强调，仍保持克制。
 
 ```html
-<span style="background: linear-gradient(180deg, transparent 60%, #BFDBFE 60%);font-weight: 600;color: #0F172A;"><span leaf="">荧光笔效果的重要长句</span></span>
+<span style="background: linear-gradient(180deg, transparent 60%, #D6E4DC 60%);font-weight: 600;color: #2B2B2B;"><span leaf="">荧光笔效果的重要长句</span></span>
 ```
 
 ---
@@ -253,8 +253,8 @@
 > 纯白底，上下各一条 1px 细线，衬线字体居中，大留白。这是禅意风最具特色的引用形式——不用色块，靠留白和字体传递力量。
 
 ```html
-<section style="margin: 40px 16px;padding: 36px 20px;border-top: 1px solid #DBEAFE;border-bottom: 1px solid #DBEAFE;text-align: center;">
-  <p style="font-family: 'Noto Serif SC', Georgia, 'Times New Roman', serif;font-size: 17px;font-weight: 600;color: #0F172A;margin: 0;line-height: 1.9;letter-spacing: 0.8px;">
+<section style="margin: 40px 16px;padding: 36px 20px;border-top: 1px solid #E8E8E8;border-bottom: 1px solid #E8E8E8;text-align: center;">
+  <p style="font-family: 'Noto Serif SC', Georgia, 'Times New Roman', serif;font-size: 17px;font-weight: 600;color: #2B2B2B;margin: 0;line-height: 1.9;letter-spacing: 0.8px;">
     <span leaf="">「这里是核心金句，衬线字体 + 大留白 + 细线框定。」</span>
   </p>
 </section>
@@ -262,11 +262,11 @@
 
 ### 8b. 左竖条轻量引用（次要旁注 / 补充说明）
 
-> 极细左竖条（`#1E40AF`，2px），无底色，大 padding，适合旁注和补充说明。
+> 极细左竖条（`#4A5D52`，2px），无底色，大 padding，适合旁注和补充说明。
 
 ```html
-<section style="border-left: 2px solid #1E40AF;padding: 10px 20px 10px 20px;margin: 0 16px 30px;background: #FFFFFF;">
-  <p style="font-size: 14px;color: #475569;margin: 0;line-height: 1.9;text-align: justify;">
+<section style="border-left: 2px solid #4A5D52;padding: 10px 20px 10px 20px;margin: 0 16px 30px;background: #FFFFFF;">
+  <p style="font-size: 14px;color: #525252;margin: 0;line-height: 1.9;text-align: justify;">
     <span leaf="">旁注或补充说明内容，左侧细竖线划定边界，无色块，保持呼吸感。</span>
   </p>
 </section>
@@ -277,8 +277,8 @@
 > 仅左侧 1px 浅灰线，字号稍小，颜色略淡，用于最轻量的旁注或个人感想。
 
 ```html
-<section style="border-left: 1px solid #DBEAFE;padding: 8px 16px;margin: 0 16px 28px;">
-  <p style="font-size: 13px;color: #94A3B8;margin: 0;line-height: 1.9;text-align: justify;font-style: italic;">
+<section style="border-left: 1px solid #E8E8E8;padding: 8px 16px;margin: 0 16px 28px;">
+  <p style="font-size: 13px;color: #A3A3A3;margin: 0;line-height: 1.9;text-align: justify;font-style: italic;">
     <span leaf="">极轻量旁注，颜色浅、字号小，几乎不打扰主文节奏。</span>
   </p>
 </section>
@@ -291,11 +291,11 @@
 > 用墨绿左竖条 + 「提示」小标签区分，无色块底色。保持留白气质，不用醒目色块警示。
 
 ```html
-<section style="margin: 0 16px 32px;padding: 18px 20px;border-left: 2px solid #1E40AF;">
-  <p style="font-size: 10px;color: #1E40AF;font-weight: 600;letter-spacing: 2px;margin: 0 0 8px;text-transform: uppercase;">
+<section style="margin: 0 16px 32px;padding: 18px 20px;border-left: 2px solid #4A5D52;">
+  <p style="font-size: 10px;color: #4A5D52;font-weight: 600;letter-spacing: 2px;margin: 0 0 8px;text-transform: uppercase;">
     <span leaf="">NOTE</span>
   </p>
-  <p style="font-size: 14px;color: #475569;margin: 0;line-height: 1.9;">
+  <p style="font-size: 14px;color: #525252;margin: 0;line-height: 1.9;">
     <span leaf="">这里是重要提示或核心结论，用小标签「NOTE」区分，不用色块。</span>
   </p>
 </section>
@@ -306,7 +306,7 @@
 ## 组件 10 图片容器
 
 ```html
-<section style="margin: 0 16px 10px;border: 1px solid #DBEAFE;">
+<section style="margin: 0 16px 10px;border: 1px solid #E8E8E8;">
   <section style="margin: 0;overflow: hidden;">
     <span leaf=""><img src="图片URL" style="max-width: 100%;display: block;"></span>
   </section>
@@ -316,12 +316,12 @@
 图片 + 说明文字配合（说明文字用辅助色，居中，大留白）：
 
 ```html
-<section style="margin: 0 16px 8px;border: 1px solid #DBEAFE;">
+<section style="margin: 0 16px 8px;border: 1px solid #E8E8E8;">
   <section style="margin: 0;overflow: hidden;">
     <span leaf=""><img src="图片URL" style="max-width: 100%;display: block;"></span>
   </section>
 </section>
-<p style="font-size: 12px;color: #94A3B8;text-align: center;margin: 8px 16px 32px;letter-spacing: 0.5px;">
+<p style="font-size: 12px;color: #A3A3A3;text-align: center;margin: 8px 16px 32px;letter-spacing: 0.5px;">
   <span leaf="">— 图片说明文字</span>
 </p>
 ```
@@ -331,7 +331,7 @@
 ## 组件 11 加粗结论段落
 
 ```html
-<p style="margin-bottom: 26px;font-size: 15px;line-height: 1.9;text-align: justify;font-weight: 600;color: #0F172A;padding: 0 16px;">
+<p style="margin-bottom: 26px;font-size: 15px;line-height: 1.9;text-align: justify;font-weight: 600;color: #2B2B2B;padding: 0 16px;">
   <span leaf="">加粗的结论性短句，字色加深到近黑，靠字重而非色彩传达重量。</span>
 </p>
 ```
@@ -339,8 +339,8 @@
 结合荧光笔的变体：
 
 ```html
-<p style="margin-bottom: 26px;font-size: 15px;line-height: 1.9;text-align: justify;font-weight: 600;color: #0F172A;padding: 0 16px;">
-  <span style="background: linear-gradient(180deg, transparent 60%, #BFDBFE 60%);"><span leaf="">荧光笔标记的结论句，极浅墨绿底，克制温柔。</span></span>
+<p style="margin-bottom: 26px;font-size: 15px;line-height: 1.9;text-align: justify;font-weight: 600;color: #2B2B2B;padding: 0 16px;">
+  <span style="background: linear-gradient(180deg, transparent 60%, #D6E4DC 60%);"><span leaf="">荧光笔标记的结论句，极浅墨绿底，克制温柔。</span></span>
 </p>
 ```
 
@@ -352,13 +352,13 @@
 
 ```html
 <section style="display: flex;margin: 0 16px 32px;">
-  <section style="flex: 1;border: 1px solid #DBEAFE;padding: 24px 16px;margin-right: 12px;text-align: center;">
-    <p style="font-family: 'Noto Serif SC', Georgia, 'Times New Roman', serif;font-size: 32px;font-weight: 700;color: #0F172A;margin: 0 0 8px;line-height: 1;"><span leaf="">14亿</span></p>
-    <p style="font-size: 11px;color: #94A3B8;margin: 0;letter-spacing: 1px;"><span leaf="">覆盖用户</span></p>
+  <section style="flex: 1;border: 1px solid #E8E8E8;padding: 24px 16px;margin-right: 12px;text-align: center;">
+    <p style="font-family: 'Noto Serif SC', Georgia, 'Times New Roman', serif;font-size: 32px;font-weight: 700;color: #2B2B2B;margin: 0 0 8px;line-height: 1;"><span leaf="">14亿</span></p>
+    <p style="font-size: 11px;color: #A3A3A3;margin: 0;letter-spacing: 1px;"><span leaf="">覆盖用户</span></p>
   </section>
-  <section style="flex: 1;border: 1px solid #DBEAFE;padding: 24px 16px;text-align: center;">
-    <p style="font-family: 'Noto Serif SC', Georgia, 'Times New Roman', serif;font-size: 32px;font-weight: 700;color: #0F172A;margin: 0 0 8px;line-height: 1;"><span leaf="">3步</span></p>
-    <p style="font-size: 11px;color: #94A3B8;margin: 0;letter-spacing: 1px;"><span leaf="">快速接入</span></p>
+  <section style="flex: 1;border: 1px solid #E8E8E8;padding: 24px 16px;text-align: center;">
+    <p style="font-family: 'Noto Serif SC', Georgia, 'Times New Roman', serif;font-size: 32px;font-weight: 700;color: #2B2B2B;margin: 0 0 8px;line-height: 1;"><span leaf="">3步</span></p>
+    <p style="font-size: 11px;color: #A3A3A3;margin: 0;letter-spacing: 1px;"><span leaf="">快速接入</span></p>
   </section>
 </section>
 ```
@@ -366,18 +366,18 @@
 ### 要点列表版（竖排，细线分隔）
 
 ```html
-<section style="margin: 0 16px 32px;border-top: 1px solid #DBEAFE;">
-  <section style="display: flex;align-items: baseline;padding: 16px 0;border-bottom: 1px solid #DBEAFE;">
-    <p style="font-size: 11px;color: #1E40AF;font-weight: 600;letter-spacing: 1px;margin: 0;min-width: 28px;"><span leaf="">01</span></p>
-    <p style="font-size: 14px;color: #0F172A;margin: 0;line-height: 1.7;padding-left: 12px;"><span leaf="">要点一：简明扼要的核心内容</span></p>
+<section style="margin: 0 16px 32px;border-top: 1px solid #E8E8E8;">
+  <section style="display: flex;align-items: baseline;padding: 16px 0;border-bottom: 1px solid #E8E8E8;">
+    <p style="font-size: 11px;color: #4A5D52;font-weight: 600;letter-spacing: 1px;margin: 0;min-width: 28px;"><span leaf="">01</span></p>
+    <p style="font-size: 14px;color: #2B2B2B;margin: 0;line-height: 1.7;padding-left: 12px;"><span leaf="">要点一：简明扼要的核心内容</span></p>
   </section>
-  <section style="display: flex;align-items: baseline;padding: 16px 0;border-bottom: 1px solid #DBEAFE;">
-    <p style="font-size: 11px;color: #1E40AF;font-weight: 600;letter-spacing: 1px;margin: 0;min-width: 28px;"><span leaf="">02</span></p>
-    <p style="font-size: 14px;color: #0F172A;margin: 0;line-height: 1.7;padding-left: 12px;"><span leaf="">要点二：简明扼要的核心内容</span></p>
+  <section style="display: flex;align-items: baseline;padding: 16px 0;border-bottom: 1px solid #E8E8E8;">
+    <p style="font-size: 11px;color: #4A5D52;font-weight: 600;letter-spacing: 1px;margin: 0;min-width: 28px;"><span leaf="">02</span></p>
+    <p style="font-size: 14px;color: #2B2B2B;margin: 0;line-height: 1.7;padding-left: 12px;"><span leaf="">要点二：简明扼要的核心内容</span></p>
   </section>
-  <section style="display: flex;align-items: baseline;padding: 16px 0;border-bottom: 1px solid #DBEAFE;">
-    <p style="font-size: 11px;color: #1E40AF;font-weight: 600;letter-spacing: 1px;margin: 0;min-width: 28px;"><span leaf="">03</span></p>
-    <p style="font-size: 14px;color: #0F172A;margin: 0;line-height: 1.7;padding-left: 12px;"><span leaf="">要点三：简明扼要的核心内容</span></p>
+  <section style="display: flex;align-items: baseline;padding: 16px 0;border-bottom: 1px solid #E8E8E8;">
+    <p style="font-size: 11px;color: #4A5D52;font-weight: 600;letter-spacing: 1px;margin: 0;min-width: 28px;"><span leaf="">03</span></p>
+    <p style="font-size: 14px;color: #2B2B2B;margin: 0;line-height: 1.7;padding-left: 12px;"><span leaf="">要点三：简明扼要的核心内容</span></p>
   </section>
 </section>
 ```
@@ -389,13 +389,13 @@
 ### 浅墨绿底深字（默认）
 
 ```html
-<span style="display: inline-block;background: #F4F8FF;color: #1E3A8A;font-size: 11px;font-weight: 600;padding: 2px 10px;border-radius: 2px;margin-right: 6px;letter-spacing: 0.5px;"><span leaf="">标签名</span></span>
+<span style="display: inline-block;background: #EEF3F0;color: #3D5046;font-size: 11px;font-weight: 600;padding: 2px 10px;border-radius: 2px;margin-right: 6px;letter-spacing: 0.5px;"><span leaf="">标签名</span></span>
 ```
 
 ### 细线描边（轻量，更透气）
 
 ```html
-<span style="display: inline-block;border: 1px solid #93C5FD;color: #1E40AF;font-size: 11px;font-weight: 500;padding: 2px 10px;border-radius: 2px;margin-right: 6px;letter-spacing: 0.5px;"><span leaf="">标签名</span></span>
+<span style="display: inline-block;border: 1px solid #B5C8BC;color: #4A5D52;font-size: 11px;font-weight: 500;padding: 2px 10px;border-radius: 2px;margin-right: 6px;letter-spacing: 0.5px;"><span leaf="">标签名</span></span>
 ```
 
 ---
@@ -408,9 +408,9 @@
 <section style="padding: 0 16px;">
   <section style="text-align: center;margin: 48px 0 40px;">
     <section style="display: flex;align-items: center;justify-content: center;">
-      <span style="height: 1px;width: 48px;background: #DBEAFE;margin-right: 16px;"></span>
-      <span style="font-size: 10px;color: #94A3B8;letter-spacing: 4px;font-weight: 400;"><span leaf="">END</span></span>
-      <span style="height: 1px;width: 48px;background: #DBEAFE;margin-left: 16px;"></span>
+      <span style="height: 1px;width: 48px;background: #E8E8E8;margin-right: 16px;"></span>
+      <span style="font-size: 10px;color: #A3A3A3;letter-spacing: 4px;font-weight: 400;"><span leaf="">END</span></span>
+      <span style="height: 1px;width: 48px;background: #E8E8E8;margin-left: 16px;"></span>
     </section>
   </section>
 </section>
@@ -422,12 +422,12 @@
 
 ```html
 <section style="padding: 0 16px 40px;">
-  <p style="margin-bottom: 26px;font-size: 15px;line-height: 1.9;text-align: justify;color: #475569;">
+  <p style="margin-bottom: 26px;font-size: 15px;line-height: 1.9;text-align: justify;color: #525252;">
     <span leaf="">我是 {{作者名}}，{{一句话简介，如：热衷于分享 AI 观察与干货}}。</span>
   </p>
-  <p style="margin-bottom: 26px;font-size: 15px;line-height: 1.9;text-align: justify;color: #475569;">
+  <p style="margin-bottom: 26px;font-size: 15px;line-height: 1.9;text-align: justify;color: #525252;">
     <span leaf="">如果你觉得今天这篇有收获，欢迎</span>
-    <strong style="color: #1E40AF;"><span leaf="">点赞、在看、转发</span></strong>
+    <strong style="color: #4A5D52;"><span leaf="">点赞、在看、转发</span></strong>
     <span leaf="">三连，我们下篇见。</span>
   </p>
 </section>
@@ -438,7 +438,7 @@
 ## 完整文章模板骨架
 
 ```html
-<section style="max-width: 677px;margin: 0 auto;background: #FFFFFF;font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;color: #475569;line-height: 1.9;letter-spacing: 0.3px;overflow-x: hidden;">
+<section style="max-width: 677px;margin: 0 auto;background: #FFFFFF;font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;color: #525252;line-height: 1.9;letter-spacing: 0.3px;overflow-x: hidden;">
 
   <!-- 1. 开头引言卡片（纯白 + 上下细线 + 衬线大字） -->
   <!-- 组件 2 -->
@@ -485,12 +485,12 @@
 
 | 层级 | 样式 | 用途 | 频率 |
 |------|------|------|------|
-| **锚点层** | 墨绿加粗 `color:#1E40AF` | 核心概念首次出现、步骤编号、CTA | 全文 ≤5 处 |
-| **标记层** | 低饱和墨绿下划线 `#93C5FD` | 正文关键词强调 | 每段 1~3 处 |
+| **锚点层** | 墨绿加粗 `color:#4A5D52` | 核心概念首次出现、步骤编号、CTA | 全文 ≤5 处 |
+| **标记层** | 低饱和墨绿下划线 `#B5C8BC` | 正文关键词强调 | 每段 1~3 处 |
 | **容器层** | 细线 + 大留白 / 左竖条 / 小标签 | 引用、旁注、提示 | 按需 |
 
 **克制原则**：
-- 墨浅蓝色（`#1E40AF`）**全文出现频率极低**：仅用于编号小字、章节短线、竖条、加粗锚点、CTA
+- 墨绿色（`#4A5D52`）**全文出现频率极低**：仅用于编号小字、章节短线、竖条、加粗锚点、CTA
 - 不用色块底色——引用/提示统一用细线 + 大留白 + 类型小标签，无背景色
 - 数据卡片用细线边框而非色块，数字用衬线字体提气质
 - 所有圆角极小（2px）或不用圆角——方形细线更符合禅意气质
@@ -510,11 +510,11 @@
 | 访谈/人物特稿 | 正文 6 + 左竖条引用 8b（引语）+ 居中衬线引用 8a（金句） | 极细线旁注 8c |
 | 数据复盘 | 正文 6 + 数据卡片组 12 | 加粗结论段 11 |
 
-所有类型共用固定结构：引言卡 2 + 目录 3 + 章节标题 5 + 分割线 4 + END 14 + 签名 15。教程、盘点、强运营类内容与本主题气质不符，选主题时应主动提示用户换清新浅蓝色等信息密度更高的主题。
+所有类型共用固定结构：引言卡 2 + 目录 3 + 章节标题 5 + 分割线 4 + END 14 + 签名 15。教程、盘点、强运营类内容与本主题气质不符，选主题时应主动提示用户换清新绿色等信息密度更高的主题。
 
 ---
 
-## Markdown → 雾蓝简白排版映射规则
+## Markdown → 空境简白排版映射规则
 
 | Markdown 元素 | 对应组件 | 说明 |
 |---|---|---|
@@ -524,7 +524,7 @@
 | 普通段落 | 组件 6 正文段落 | 默认样式，主动标记关键词下划线 |
 | `**加粗文字**` | 组件 7a 普通加粗（默认）或墨绿加粗（锚点） | 普通加粗为主 |
 | `==高亮文字==` | 组件 7b 浅墨绿底深字标签 | 核心概念 |
-| `<u>下划线</u>` | 组件 7d 低饱和墨绿下划线 | 1.5px `#93C5FD` |
+| `<u>下划线</u>` | 组件 7d 低饱和墨绿下划线 | 1.5px `#B5C8BC` |
 | `~~荧光笔~~` | 组件 7e 极浅墨绿荧光笔 | 底部半高亮，偶尔用 |
 | `> 引用段落`（金句） | 组件 8a 居中衬线细线引用 | 核心金句，衬线居中最有力 |
 | `> 引用段落`（旁注） | 组件 8b 左竖条轻量引用 | 补充说明 |

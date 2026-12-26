@@ -11,8 +11,8 @@ export function ImgbbPrompt({ show, onClose }: Props) {
   if (!show) return null
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={onClose}>
-      <div className="flex w-72 flex-col rounded-2xl bg-app-surface p-5 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/35 backdrop-blur-[3px]" onClick={onClose}>
+      <div className="dialog-card flex w-[340px] flex-col p-5" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between">
           <span className="text-sm font-semibold text-app-text">图床未配置</span>
           <button onClick={onClose} className="flex h-6 w-6 items-center justify-center rounded-md text-app-text-tertiary transition hover:bg-app-hover">

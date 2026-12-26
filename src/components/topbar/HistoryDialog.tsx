@@ -56,9 +56,9 @@ export function HistoryDialog({ onClose }: { onClose: () => void }) {
   return (
     <>
       {/* History list dialog */}
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm" onClick={onClose}>
+      <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/35 backdrop-blur-[3px]" onClick={onClose}>
         <div
-          className="flex max-h-[90vh] w-[640px] flex-col rounded-2xl border border-app-border bg-app-surface shadow-2xl"
+          className="flex max-h-[90vh] w-[640px] flex-col dialog-card"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-center justify-between border-b border-app-border px-6 py-4">
@@ -170,9 +170,9 @@ export function HistoryDialog({ onClose }: { onClose: () => void }) {
 
       {/* Preview modal */}
       {previewHtml && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/30" onClick={() => setPreviewHtml(null)}>
+        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/35 backdrop-blur-[3px]" onClick={() => setPreviewHtml(null)}>
           <div
-            className="flex max-h-[90vh] w-[640px] flex-col rounded-2xl border border-app-border bg-app-surface shadow-2xl"
+            className="flex max-h-[90vh] w-[640px] flex-col dialog-card"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-app-border px-6 py-3.5">
@@ -224,9 +224,9 @@ export function HistoryDialog({ onClose }: { onClose: () => void }) {
 
       {/* Confirmation dialog */}
       {confirmAction && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/30" onClick={() => setConfirmAction(null)}>
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-900/35 backdrop-blur-[3px]" onClick={() => setConfirmAction(null)}>
           <div
-            className="w-[360px] rounded-2xl bg-app-surface p-6 shadow-xl"
+            className="w-[360px] dialog-card p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <p className="mb-2 text-sm font-semibold text-app-text">{confirmTitle}</p>

@@ -364,9 +364,9 @@ export function CustomThemeDialog() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm" onClick={handleClose}>
+    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/35 backdrop-blur-[3px]" onClick={handleClose}>
       <div
-        className="w-[680px] max-h-[90vh] flex flex-col rounded-2xl border border-app-border bg-app-surface shadow-2xl"
+        className="w-[680px] max-h-[90vh] flex flex-col dialog-card"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

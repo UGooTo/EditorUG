@@ -1,8 +1,8 @@
-# 公众号排版组件库 —— 蔚蓝轻卡
+# 公众号排版组件库 —— 清新绿色
 
-> **使用说明**：本组件库为「蔚蓝轻卡」主题（移植自摸鱼小李蓝色杂志风），所有组件使用**内联样式**，可直接复制粘贴到微信公众号编辑器。
+> **使用说明**：本组件库为「清新绿色」主题（移植自摸鱼小李绿色杂志风），所有组件使用**内联样式**，可直接复制粘贴到微信公众号编辑器。
 >
-> **设计风格**：蓝色杂志风，卡片丰富、信息密度高。深蓝主色 + 红色高亮点睛、杂志快讯封面、横向滚动目录、标签化章节。适合教程、测评、清单、工具盘点类文章。
+> **设计风格**：绿色杂志风，卡片丰富、信息密度高。emerald 主色 + 黄色高亮点睛、杂志快讯封面、横向滚动目录、标签化章节。适合教程、测评、清单、工具盘点类文章。
 >
 > **公众号平台限制须知**：
 > - ❌ 不支持 `<style>`/`<script>`、CSS class/id、`position:fixed/absolute`、`float`、`@media`/`@keyframes`、`display:grid`
@@ -19,26 +19,26 @@
 ## 设计变量速查表
 
 ```
-主色调：       #1D4ED8（emerald-600）
-辅色：         #2563EB（emerald-500）
-浅绿装饰：     #60A5FA / #6EE7B7 / #BFDBFE
-浅绿边框：     #DBEAFE
-浅绿背景：     #EFF6FF / #F4F8FF
-黄色高亮：     #FEE2E2
+主色调：       #059669（emerald-600）
+辅色：         #10B981（emerald-500）
+浅绿装饰：     #34D399 / #6EE7B7 / #A7F3D0
+浅绿边框：     #BBF7D0
+浅绿背景：     #ECFDF5 / #F0FDF4
+黄色高亮：     #FDE68A
 黄色背景（警告）：#FFFBEB
 黄色文字（警告）：#92400E
 红色下划线：   #FECACA（对比/否定专用）
 警告橙色：     rgb(255,76,0)
 警告灰色：     rgb(136,136,136)
-标题色：       #0F172A
-正文色：       #334155
-次要文字：     #475569
-注释/标签：    #64748B
-辅助文字：     #94A3B8
-分隔线：       #BFDBFE
-浅边框：       #DBEAFE
-浅灰背景：     #F1F5F9
-极浅灰：       #F8FAFC
+标题色：       #111827
+正文色：       #374151
+次要文字：     #4B5563
+注释/标签：    #6B7280
+辅助文字：     #9CA3AF
+分隔线：       #D1D5DB
+浅边框：       #E5E7EB
+浅灰背景：     #F3F4F6
+极浅灰：       #F9FAFB
 正文字号：     15px（不可改）
 正文行高：     1.9
 全局行高：     1.75
@@ -54,7 +54,7 @@
 ## 组件 1 全局容器
 
 ```html
-<section style="max-width:677px;margin:0 auto;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#334155;line-height:1.75;letter-spacing:0.5px;overflow-x:hidden;">
+<section style="max-width:677px;margin:0 auto;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#374151;line-height:1.75;letter-spacing:0.5px;overflow-x:hidden;">
 
   <!-- 所有组件放在这里 -->
 
@@ -77,27 +77,27 @@
 <section style="margin:0 0 32px;background:#fff;border:1.5px solid rgba(5,150,105,0.15);border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.06);width:100%;">
   <section style="padding:32px 28px 28px;">
     <section style="display:flex;align-items:center;gap:8px;margin-bottom:28px;">
-      <span style="width:6px;height:6px;background:#1D4ED8;border-radius:50%;"><span leaf=""><br></span></span>
-      <span style="font-size:11px;font-weight:700;letter-spacing:3px;color:#1D4ED8;"><span leaf="">{{顶部标签}}</span></span>
+      <span style="width:6px;height:6px;background:#059669;border-radius:50%;"><span leaf=""><br></span></span>
+      <span style="font-size:11px;font-weight:700;letter-spacing:3px;color:#059669;"><span leaf="">{{顶部标签}}</span></span>
       <section style="flex:1;height:1px;overflow:hidden;background:linear-gradient(to right,rgba(5,150,105,0.12),transparent);"><span leaf=""><br></span></section>
-      <span style="font-size:10px;color:#BFDBFE;font-weight:600;"><span leaf="">{{日期}}</span></span>
+      <span style="font-size:10px;color:#D1D5DB;font-weight:600;"><span leaf="">{{日期}}</span></span>
     </section>
     <section style="display:flex;align-items:center;gap:20px;">
       <section style="flex:1;min-width:0;">
-        <p style="font-size:15px;color:#BFDBFE;margin:0 0 6px;text-decoration:line-through;letter-spacing:0.5px;">
+        <p style="font-size:15px;color:#D1D5DB;margin:0 0 6px;text-decoration:line-through;letter-spacing:0.5px;">
           <span leaf="">{{划线旧认知}}</span>
         </p>
-        <p style="font-size:24px;font-weight:900;color:#0F172A;margin:0;line-height:1.05;letter-spacing:-2px;">
+        <p style="font-size:24px;font-weight:900;color:#111827;margin:0;line-height:1.05;letter-spacing:-2px;">
           <span leaf="">{{主标题行1}}</span>
-          <span style="color:#1D4ED8;"><span leaf="">{{浅蓝色高亮词}}</span></span>
+          <span style="color:#059669;"><span leaf="">{{绿色高亮词}}</span></span>
         </p>
-        <p style="font-size:24px;font-weight:900;color:#1D4ED8;margin:0 0 16px;line-height:1.05;letter-spacing:-2px;">
+        <p style="font-size:24px;font-weight:900;color:#059669;margin:0 0 16px;line-height:1.05;letter-spacing:-2px;">
           <span leaf="">{{主标题行2}}</span>
         </p>
-        <section style="width:48px;height:3px;background:linear-gradient(to right,#1D4ED8,#60A5FA);border-radius:2px;margin-bottom:12px;">
+        <section style="width:48px;height:3px;background:linear-gradient(to right,#059669,#34D399);border-radius:2px;margin-bottom:12px;">
           <span leaf=""><br></span>
         </section>
-        <p style="font-size:13px;color:#94A3B8;margin:0;line-height:1.7;letter-spacing:0.5px;">
+        <p style="font-size:13px;color:#9CA3AF;margin:0;line-height:1.7;letter-spacing:0.5px;">
           <span leaf="">{{副标题关键词}}</span>
         </p>
       </section>
@@ -106,7 +106,7 @@
       </section>
     </section>
   </section>
-  <section style="background:linear-gradient(135deg,#1D4ED8,#2563EB);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;">
+  <section style="background:linear-gradient(135deg,#059669,#10B981);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;">
     <p style="font-size:12px;color:rgba(255,255,255,0.9);margin:0;font-weight:600;letter-spacing:0.5px;">
       <span leaf="">{{底部左侧文字}}</span>
     </p>
@@ -124,31 +124,31 @@
 <section style="margin:0 0 32px;background:#fff;border:1.5px solid rgba(5,150,105,0.15);border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.06);width:100%;">
   <section style="padding:32px 28px 28px;">
     <section style="display:flex;align-items:center;gap:8px;margin-bottom:28px;">
-      <span style="width:6px;height:6px;background:#1D4ED8;border-radius:50%;"><span leaf=""><br></span></span>
-      <span style="font-size:11px;font-weight:700;letter-spacing:3px;color:#1D4ED8;"><span leaf="">{{顶部标签}}</span></span>
+      <span style="width:6px;height:6px;background:#059669;border-radius:50%;"><span leaf=""><br></span></span>
+      <span style="font-size:11px;font-weight:700;letter-spacing:3px;color:#059669;"><span leaf="">{{顶部标签}}</span></span>
       <section style="flex:1;height:1px;overflow:hidden;background:linear-gradient(to right,rgba(5,150,105,0.12),transparent);"><span leaf=""><br></span></section>
-      <span style="font-size:10px;color:#BFDBFE;font-weight:600;"><span leaf="">{{日期}}</span></span>
+      <span style="font-size:10px;color:#D1D5DB;font-weight:600;"><span leaf="">{{日期}}</span></span>
     </section>
     <section>
-      <p style="font-size:15px;color:#BFDBFE;margin:0 0 6px;text-decoration:line-through;letter-spacing:0.5px;">
+      <p style="font-size:15px;color:#D1D5DB;margin:0 0 6px;text-decoration:line-through;letter-spacing:0.5px;">
         <span leaf="">{{划线旧认知}}</span>
       </p>
-      <p style="font-size:24px;font-weight:900;color:#0F172A;margin:0;line-height:1.05;letter-spacing:-2px;">
+      <p style="font-size:24px;font-weight:900;color:#111827;margin:0;line-height:1.05;letter-spacing:-2px;">
         <span leaf="">{{主标题行1}}</span>
-        <span style="color:#1D4ED8;"><span leaf="">{{浅蓝色高亮词}}</span></span>
+        <span style="color:#059669;"><span leaf="">{{绿色高亮词}}</span></span>
       </p>
-      <p style="font-size:24px;font-weight:900;color:#1D4ED8;margin:0 0 16px;line-height:1.05;letter-spacing:-2px;">
+      <p style="font-size:24px;font-weight:900;color:#059669;margin:0 0 16px;line-height:1.05;letter-spacing:-2px;">
         <span leaf="">{{主标题行2}}</span>
       </p>
-      <section style="width:48px;height:3px;background:linear-gradient(to right,#1D4ED8,#60A5FA);border-radius:2px;margin-bottom:12px;">
+      <section style="width:48px;height:3px;background:linear-gradient(to right,#059669,#34D399);border-radius:2px;margin-bottom:12px;">
         <span leaf=""><br></span>
       </section>
-      <p style="font-size:13px;color:#94A3B8;margin:0;line-height:1.7;letter-spacing:0.5px;">
+      <p style="font-size:13px;color:#9CA3AF;margin:0;line-height:1.7;letter-spacing:0.5px;">
         <span leaf="">{{副标题关键词}}</span>
       </p>
     </section>
   </section>
-  <section style="background:linear-gradient(135deg,#1D4ED8,#2563EB);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;">
+  <section style="background:linear-gradient(135deg,#059669,#10B981);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;">
     <p style="font-size:12px;color:rgba(255,255,255,0.9);margin:0;font-weight:600;letter-spacing:0.5px;">
       <span leaf="">{{底部左侧文字}}</span>
     </p>
@@ -164,7 +164,7 @@
 - `{{顶部标签}}` → 如 `TUTORIAL · 品牌实战`、`AI VIDEO · 实战案例`、`BREAKING`（建议 10-15 字符以内）
 - `{{日期}}` → 如 `2026.07`
 - `{{划线旧认知}}` → 被颠覆的旧观念（例：`MV要专业团队？`）
-- `{{主标题行1}}` → 标题前半段（黑色）；`{{浅蓝色高亮词}}` → 标题中的浅蓝色强调词；`{{主标题行2}}` → 标题第二行（全浅蓝色）
+- `{{主标题行1}}` → 标题前半段（黑色）；`{{绿色高亮词}}` → 标题中的绿色强调词；`{{主标题行2}}` → 标题第二行（全绿色）
 - `{{副标题关键词}}` → 简短关键词，用 `·` 分隔
 - `{{底部左侧文字}}` → 产品/品牌名；`{{标签1/2}}` → 底部小标签
 
@@ -172,21 +172,21 @@
 
 ## 组件 3 目录 toc-scroll（横向滚动目录）
 
-2 个及以上章节时生成。第一个卡片浅蓝色高亮，最后一个固定为"写在最后"（PART ///）。**每张卡片的 {{章节名}} 取正文 `##` 二级标题原文；标题超过 5 字时压缩/概括为 5 字以内的短标题**（保留核心含义，如"深度神经网络是如何工作的"→"神经网络原理"）。
+2 个及以上章节时生成。第一个卡片绿色高亮，最后一个固定为"写在最后"（PART ///）。**每张卡片的 {{章节名}} 取正文 `##` 二级标题原文；标题超过 5 字时压缩/概括为 5 字以内的短标题**（保留核心含义，如"深度神经网络是如何工作的"→"神经网络原理"）。
 
 ```html
 <section style="margin:0 10px 32px;">
   <section style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-    <p style="font-size:10px;color:#94A3B8;margin:0;text-transform:uppercase;letter-spacing:2px;font-weight:600;">
+    <p style="font-size:10px;color:#9CA3AF;margin:0;text-transform:uppercase;letter-spacing:2px;font-weight:600;">
       <span leaf="">📦 {{N}} Parts + Conclusion</span>
     </p>
-    <p style="font-size:10px;color:#94A3B8;margin:0;">
+    <p style="font-size:10px;color:#9CA3AF;margin:0;">
       <span leaf="">👉 滑动</span>
     </p>
   </section>
   <section style="overflow-x:scroll;-webkit-overflow-scrolling:touch;white-space:nowrap;padding-bottom:8px;">
-    <!-- 第一个（当前高亮，浅蓝色背景） -->
-    <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:linear-gradient(135deg,#1D4ED8,#2563EB);border-radius:12px;padding:12px;margin-right:8px;">
+    <!-- 第一个（当前高亮，绿色背景） -->
+    <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:linear-gradient(135deg,#059669,#10B981);border-radius:12px;padding:12px;margin-right:8px;">
       <p style="font-size:9px;font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:1px;margin:0 0 5px;">
         <span leaf="">PART 01</span>
       </p>
@@ -198,26 +198,26 @@
       </p>
     </section>
     <!-- 后续章节（白色背景），按需重复 -->
-    <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:#fff;border:1px solid #DBEAFE;border-radius:12px;padding:12px;margin-right:8px;box-shadow:0 2px 6px rgba(0,0,0,0.04);">
-      <p style="font-size:9px;font-weight:700;color:#94A3B8;letter-spacing:1px;margin:0 0 5px;">
+    <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px;margin-right:8px;box-shadow:0 2px 6px rgba(0,0,0,0.04);">
+      <p style="font-size:9px;font-weight:700;color:#9CA3AF;letter-spacing:1px;margin:0 0 5px;">
         <span leaf="">PART 02</span>
       </p>
-      <p style="font-size:13px;font-weight:800;color:#0F172A;margin:0 0 3px;">
+      <p style="font-size:13px;font-weight:800;color:#111827;margin:0 0 3px;">
         <span leaf="">{{章节名}}</span>
       </p>
-      <p style="font-size:10px;color:#94A3B8;margin:0;">
+      <p style="font-size:10px;color:#9CA3AF;margin:0;">
         <span leaf="">{{副标题}}</span>
       </p>
     </section>
     <!-- 最后一个（写在最后） -->
-    <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:#fff;border:1px solid #DBEAFE;border-radius:12px;padding:12px;box-shadow:0 2px 6px rgba(0,0,0,0.04);">
-      <p style="font-size:9px;font-weight:700;color:#94A3B8;letter-spacing:1px;margin:0 0 5px;">
+    <section style="display:inline-block;white-space:normal;vertical-align:top;width:110px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px;box-shadow:0 2px 6px rgba(0,0,0,0.04);">
+      <p style="font-size:9px;font-weight:700;color:#9CA3AF;letter-spacing:1px;margin:0 0 5px;">
         <span leaf="">PART ///</span>
       </p>
-      <p style="font-size:13px;font-weight:800;color:#0F172A;margin:0 0 3px;">
+      <p style="font-size:13px;font-weight:800;color:#111827;margin:0 0 3px;">
         <span leaf="">写在最后</span>
       </p>
-      <p style="font-size:10px;color:#94A3B8;margin:0;">
+      <p style="font-size:10px;color:#9CA3AF;margin:0;">
         <span leaf="">{{副标题}}</span>
       </p>
     </section>
@@ -235,19 +235,19 @@
 <section style="margin-top:48px;margin-bottom:32px;padding:0 10px;">
   <section style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
     <section style="text-align:center;flex-shrink:0;">
-      <p style="margin:0;font-size:28px;font-weight:900;color:#1D4ED8;line-height:1;letter-spacing:-2px;">
+      <p style="margin:0;font-size:28px;font-weight:900;color:#059669;line-height:1;letter-spacing:-2px;">
         <span leaf="">{{01}}</span>
       </p>
-      <p style="margin:0;font-size:8px;font-weight:700;color:#BFDBFE;letter-spacing:2px;">
+      <p style="margin:0;font-size:8px;font-weight:700;color:#D1D5DB;letter-spacing:2px;">
         <span leaf="">PART</span>
       </p>
     </section>
-    <span style="width:1px;height:36px;background:#DBEAFE;flex-shrink:0;"><span leaf=""><br></span></span>
+    <span style="width:1px;height:36px;background:#E5E7EB;flex-shrink:0;"><span leaf=""><br></span></span>
     <section>
-      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#0F172A;letter-spacing:0.3px;">
+      <p style="margin:0 0 1px;font-size:17px;font-weight:900;color:#111827;letter-spacing:0.3px;">
         <span leaf="">{{中文标题}}</span>
       </p>
-      <p style="margin:0;font-size:11px;font-weight:600;color:#94A3B8;letter-spacing:1.5px;">
+      <p style="margin:0;font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1.5px;">
         <span leaf="">{{ENGLISH · 英文副标题}}</span>
       </p>
     </section>
@@ -274,34 +274,34 @@
 
 ## 组件 6 行内样式（9 种 + 使用原则）
 
-### 6a. 浅蓝色加粗（核心概念、关键结论、品牌名/产品名）
+### 6a. 绿色加粗（核心概念、关键结论、品牌名/产品名）
 
 ```html
-<strong style="color:#1D4ED8;"><span leaf="">文字</span></strong>
+<strong style="color:#059669;"><span leaf="">文字</span></strong>
 ```
 
-### 6b. 浅蓝色背景标签
+### 6b. 绿色背景标签
 
 ```html
-<strong style="color:#1D4ED8;background:rgba(5,150,105,0.1);padding:0 4px;border-radius:2px;"><span leaf="">文字</span></strong>
+<strong style="color:#059669;background:rgba(5,150,105,0.1);padding:0 4px;border-radius:2px;"><span leaf="">文字</span></strong>
 ```
 
 ### 6c. 黄色渐变高亮（一段话中最想让读者注意的短语，每段不超过 1-2 处）
 
 ```html
-<span style="background:linear-gradient(120deg,#FEE2E2 0%,rgba(255,255,255,0) 100%);padding:0 4px;border-radius:2px;font-weight:600;color:#0F172A;"><span leaf="">文字</span></span>
+<span style="background:linear-gradient(120deg,#FDE68A 0%,rgba(255,255,255,0) 100%);padding:0 4px;border-radius:2px;font-weight:600;color:#111827;"><span leaf="">文字</span></span>
 ```
 
 ### 6d. 黄色底部高亮（下划线效果）
 
 ```html
-<span style="color:#0F172A;font-weight:bold;border-bottom:3px solid #FEE2E2;"><span leaf="">文字</span></span>
+<span style="color:#111827;font-weight:bold;border-bottom:3px solid #FDE68A;"><span leaf="">文字</span></span>
 ```
 
-### 6e. 浅蓝色下划线（次要强调，**正文关键词的默认标记**）
+### 6e. 绿色下划线（次要强调，**正文关键词的默认标记**）
 
 ```html
-<span style="border-bottom:2px solid #BFDBFE;font-weight:600;"><span leaf="">文字</span></span>
+<span style="border-bottom:2px solid #A7F3D0;font-weight:600;"><span leaf="">文字</span></span>
 ```
 
 ### 6f. 红色下划线（对比、否定、需要注意的内容）
@@ -313,25 +313,25 @@
 ### 6g. 代码标签（行内代码）
 
 ```html
-<span style="background:#F1F5F9;color:#1E293B;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">code</span></span>
+<span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">code</span></span>
 ```
 
 ### 6h. 获取方式标签（黄色背景）
 
 ```html
-<span style="background:#FEE2E2;color:#1E293B;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:700;"><span leaf="">「关键词」</span></span>
+<span style="background:#FDE68A;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:700;"><span leaf="">「关键词」</span></span>
 ```
 
 ### 6i. 删除线灰色（旧的/被淘汰的概念）
 
 ```html
-<span style="background:#F1F5F9;color:#64748B;padding:2px 6px;border-radius:4px;font-size:13px;text-decoration:line-through;font-weight:600;"><span leaf="">旧词</span></span>
+<span style="background:#F3F4F6;color:#6B7280;padding:2px 6px;border-radius:4px;font-size:13px;text-decoration:line-through;font-weight:600;"><span leaf="">旧词</span></span>
 ```
 
 **使用原则**：
-1. 浅蓝色加粗用于核心概念、关键结论、品牌名/产品名
+1. 绿色加粗用于核心概念、关键结论、品牌名/产品名
 2. 黄色高亮每段不超过 1-2 处
-3. 浅蓝色下划线用于次要强调（正文关键词逐段标记用它）
+3. 绿色下划线用于次要强调（正文关键词逐段标记用它）
 4. 红色下划线用于对比、否定
 5. 删除线灰色用于被淘汰的概念
 6. 一段文字中不要同时使用超过 2 种高亮效果
@@ -345,12 +345,12 @@
 ```html
 <section style="margin-bottom:24px;">
   <section style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-    <span style="display:inline-block;background:#0F172A;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;"><span leaf="">STEP 01</span></span>
-    <h4 style="font-size:15px;font-weight:800;color:#0F172A;margin:0;">
+    <span style="display:inline-block;background:#111827;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;"><span leaf="">STEP 01</span></span>
+    <h4 style="font-size:15px;font-weight:800;color:#111827;margin:0;">
       <span leaf="">{{步骤标题}}</span>
     </h4>
   </section>
-  <p style="font-size:15px;margin:0 0 16px;color:#475569;line-height:1.9;text-align:justify;">
+  <p style="font-size:15px;margin:0 0 16px;color:#4B5563;line-height:1.9;text-align:justify;">
     {{步骤内容}}
   </p>
 </section>
@@ -361,8 +361,8 @@
 ```html
 <section style="margin-bottom:28px;">
   <section style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-    <span style="display:inline-block;background:#DBEAFE;color:#64748B;font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;"><span leaf="">CASE 01</span></span>
-    <h4 style="font-size:15px;font-weight:800;color:#0F172A;margin:0;">
+    <span style="display:inline-block;background:#E5E7EB;color:#6B7280;font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;"><span leaf="">CASE 01</span></span>
+    <h4 style="font-size:15px;font-weight:800;color:#111827;margin:0;">
       <span leaf="">{{案例标题}}</span>
     </h4>
   </section>
@@ -375,8 +375,8 @@
 ```html
 <section style="margin-bottom:28px;">
   <section style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-    <span style="display:inline-block;background:#0F172A;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;"><span leaf="">SKILL 1</span></span>
-    <h4 style="font-size:15px;font-weight:800;color:#0F172A;margin:0;">
+    <span style="display:inline-block;background:#111827;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;"><span leaf="">SKILL 1</span></span>
+    <h4 style="font-size:15px;font-weight:800;color:#111827;margin:0;">
       <span leaf="">{{名称}}</span>
     </h4>
   </section>
@@ -392,24 +392,24 @@
 ### 8a. prompt-block（PROMPT 展示块）
 
 ```html
-<p style="font-size:13px;color:#334155;margin:0 0 16px;line-height:1.8;">
-  <span style="display:inline-block;background:#1D4ED8;color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:3px;margin-right:6px;vertical-align:middle;letter-spacing:0.5px;"><span leaf="">PROMPT</span></span>
-  <span style="font-size:12px;color:#94A3B8;font-weight:700;"><span leaf="">{{提示词内容}}</span></span>
+<p style="font-size:13px;color:#374151;margin:0 0 16px;line-height:1.8;">
+  <span style="display:inline-block;background:#059669;color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:3px;margin-right:6px;vertical-align:middle;letter-spacing:0.5px;"><span leaf="">PROMPT</span></span>
+  <span style="font-size:12px;color:#9CA3AF;font-weight:700;"><span leaf="">{{提示词内容}}</span></span>
 </p>
 ```
 
 ### 8b. cmd-block（CMD 单行命令块）
 
 ```html
-<p style="font-size:13px;color:#334155;margin:0 0 24px;line-height:1.8;">
-  <span style="display:inline-block;background:#0F172A;color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:3px;margin-right:6px;vertical-align:middle;letter-spacing:0.5px;"><span leaf="">CMD</span></span>
-  <span style="background:#F1F5F9;color:#1E293B;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">{{命令内容}}</span></span>
+<p style="font-size:13px;color:#374151;margin:0 0 24px;line-height:1.8;">
+  <span style="display:inline-block;background:#111827;color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:3px;margin-right:6px;vertical-align:middle;letter-spacing:0.5px;"><span leaf="">CMD</span></span>
+  <span style="background:#F3F4F6;color:#1F2937;padding:2px 6px;border-radius:4px;font-size:13px;font-weight:600;"><span leaf="">{{命令内容}}</span></span>
 </p>
 ```
 
 ### 8c. 多行代码块 → 用通用增量库
 
-多行代码块**不设主题专属组件**，直接用 `common-components.md` 的 1a 深色代码块（每行一个 `<p style="margin:0">`，禁 `white-space:pre`）；浅色场景用 1b 并把左竖条换成 `#1D4ED8`。
+多行代码块**不设主题专属组件**，直接用 `common-components.md` 的 1a 深色代码块（每行一个 `<p style="margin:0">`，禁 `white-space:pre`）；浅色场景用 1b 并把左竖条换成 `#059669`。
 
 ---
 
@@ -420,9 +420,9 @@
 所有引用、补充说明的**默认组件**（虚线框是本主题的风格特征，仅此组件与 9b 保留 dashed）：
 
 ```html
-<section style="background:#F8FAFC;border:1px dashed #BFDBFE;border-radius:8px;padding:12px 16px;margin-bottom:24px;text-align:justify;">
-  <p style="font-size:13px;color:#334155;margin:0;line-height:1.6;">
-    {{引用内容，可嵌入浅蓝色加粗等内联样式}}
+<section style="background:#F9FAFB;border:1px dashed #D1D5DB;border-radius:8px;padding:12px 16px;margin-bottom:24px;text-align:justify;">
+  <p style="font-size:13px;color:#374151;margin:0;line-height:1.6;">
+    {{引用内容，可嵌入绿色加粗等内联样式}}
   </p>
 </section>
 ```
@@ -434,9 +434,9 @@
 单行版（只有主金句）：
 
 ```html
-<section style="background:#FFF;border:1px dashed #DBEAFE;border-radius:8px;padding:14px 16px;margin-bottom:24px;text-align:center;">
+<section style="background:#FFF;border:1px dashed #BBF7D0;border-radius:8px;padding:14px 16px;margin-bottom:24px;text-align:center;">
   <p style="margin:0;line-height:1.6;">
-    <span style="font-size:15px;color:#1D4ED8;font-weight:bold;border-bottom:3px solid #FEE2E2;padding-bottom:2px;"><span leaf="">{{亮点内容}}</span></span>
+    <span style="font-size:15px;color:#059669;font-weight:bold;border-bottom:3px solid #FDE68A;padding-bottom:2px;"><span leaf="">{{亮点内容}}</span></span>
   </p>
 </section>
 ```
@@ -444,12 +444,12 @@
 带前缀引导语版（两段式）：
 
 ```html
-<section style="background:#FFF;border:1px dashed #DBEAFE;border-radius:8px;padding:14px 16px;margin-bottom:24px;text-align:center;">
-  <p style="font-size:12px;color:#94A3B8;margin:0 0 6px;line-height:1.5;">
+<section style="background:#FFF;border:1px dashed #BBF7D0;border-radius:8px;padding:14px 16px;margin-bottom:24px;text-align:center;">
+  <p style="font-size:12px;color:#9CA3AF;margin:0 0 6px;line-height:1.5;">
     <span leaf="">{{引导语}}</span>
   </p>
   <p style="margin:0;line-height:1.6;">
-    <span style="font-size:15px;color:#1D4ED8;font-weight:bold;border-bottom:3px solid #FEE2E2;padding-bottom:2px;"><span leaf="">{{亮点内容}}</span></span>
+    <span style="font-size:15px;color:#059669;font-weight:bold;border-bottom:3px solid #FDE68A;padding-bottom:2px;"><span leaf="">{{亮点内容}}</span></span>
   </p>
 </section>
 ```
@@ -457,11 +457,11 @@
 带下方补充说明版：
 
 ```html
-<section style="background:#FFF;border:1px dashed #DBEAFE;border-radius:8px;padding:14px 16px;margin-bottom:24px;text-align:center;">
+<section style="background:#FFF;border:1px dashed #BBF7D0;border-radius:8px;padding:14px 16px;margin-bottom:24px;text-align:center;">
   <p style="margin:0 0 6px;line-height:1.6;">
-    <span style="font-size:15px;color:#1D4ED8;font-weight:bold;border-bottom:3px solid #FEE2E2;padding-bottom:2px;"><span leaf="">{{高亮内容}}</span></span>
+    <span style="font-size:15px;color:#059669;font-weight:bold;border-bottom:3px solid #FDE68A;padding-bottom:2px;"><span leaf="">{{高亮内容}}</span></span>
   </p>
-  <p style="font-size:13px;color:#94A3B8;margin:0;line-height:1.5;">
+  <p style="font-size:13px;color:#9CA3AF;margin:0;line-height:1.5;">
     <span leaf="">{{补充说明}}</span>
   </p>
 </section>
@@ -470,8 +470,8 @@
 ### 9c. subtitle-highlight（小节黄色下划线标题）
 
 ```html
-<p style="font-size:15px;font-weight:900;color:#0F172A;margin-bottom:16px;">
-  <span style="background:linear-gradient(180deg,transparent 65%,#FEE2E2 65%);padding:0 4px;"><span leaf="">{{小节标题}}</span></span>
+<p style="font-size:15px;font-weight:900;color:#111827;margin-bottom:16px;">
+  <span style="background:linear-gradient(180deg,transparent 65%,#FDE68A 65%);padding:0 4px;"><span leaf="">{{小节标题}}</span></span>
 </p>
 ```
 
@@ -480,7 +480,7 @@
 ### 9d. center-divider（居中金句分隔）
 
 ```html
-<p style="font-size:15px;margin-bottom:20px;text-align:center;color:#1D4ED8;font-weight:700;letter-spacing:1px;border-top:1px solid #F1F5F9;border-bottom:1px solid #F1F5F9;padding:12px 0;">
+<p style="font-size:15px;margin-bottom:20px;text-align:center;color:#059669;font-weight:700;letter-spacing:1px;border-top:1px solid #F3F4F6;border-bottom:1px solid #F3F4F6;padding:12px 0;">
   <span leaf="">{{居中金句}}</span>
 </p>
 ```
@@ -493,10 +493,10 @@
 
 ```html
 <section style="padding:6px 0 4px;margin-bottom:16px;">
-  <p style="margin-bottom:6px;font-size:12px;font-weight:700;color:#94A3B8;letter-spacing:1px;">
+  <p style="margin-bottom:6px;font-size:12px;font-weight:700;color:#9CA3AF;letter-spacing:1px;">
     <span style="color:rgb(255,76,0);"><span leaf="">！踩坑提示 🕳</span></span>
   </p>
-  <p style="font-size:13px;color:#334155;margin:0;line-height:1.7;">
+  <p style="font-size:13px;color:#374151;margin:0;line-height:1.7;">
     <span style="color:rgb(136,136,136);font-weight:bold;"><span leaf="">{{提示内容}}</span></span>
   </p>
 </section>
@@ -504,14 +504,14 @@
 
 标题可改为 `！真正的战场 🕳`、`！目前最大的槽点 🕳` 等。
 
-### 10b. green-tip（浅蓝色提示）
+### 10b. green-tip（绿色提示）
 
 ```html
 <section style="padding:6px 0 4px;margin-bottom:16px;">
-  <p style="margin-bottom:6px;font-size:12px;font-weight:700;color:#94A3B8;letter-spacing:1px;">
-    <span style="color:#1D4ED8;"><span leaf="">✦ {{提示标题}}</span></span>
+  <p style="margin-bottom:6px;font-size:12px;font-weight:700;color:#9CA3AF;letter-spacing:1px;">
+    <span style="color:#059669;"><span leaf="">✦ {{提示标题}}</span></span>
   </p>
-  <p style="font-size:13px;color:#334155;margin:0;line-height:1.7;">
+  <p style="font-size:13px;color:#374151;margin:0;line-height:1.7;">
     {{提示内容}}
   </p>
 </section>
@@ -520,18 +520,18 @@
 ### 10c. yellow-warning（黄色警告框）
 
 ```html
-<section style="background:#FFFBEB;border:1px solid #FEE2E2;border-radius:12px;padding:12px 16px;margin-bottom:20px;">
+<section style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:12px 16px;margin-bottom:20px;">
   <p style="font-size:13px;color:#92400E;margin:0;font-weight:700;">
     <span leaf="">{{警告内容}}</span>
   </p>
 </section>
 ```
 
-### 10d. green-info（浅蓝色信息框）
+### 10d. green-info（绿色信息框）
 
 ```html
-<section style="background:#F4F8FF;padding:12px 16px;border-radius:8px;border:1px solid #DBEAFE;margin-bottom:20px;">
-  <p style="font-size:13px;color:#334155;margin:0;line-height:1.7;text-align:justify;">
+<section style="background:#F0FDF4;padding:12px 16px;border-radius:8px;border:1px solid #BBF7D0;margin-bottom:20px;">
+  <p style="font-size:13px;color:#374151;margin:0;line-height:1.7;text-align:justify;">
     {{信息内容}}
   </p>
 </section>
@@ -541,14 +541,14 @@
 
 ## 组件 11 布局组件
 
-### 11a. pill-list（浅蓝色胶囊列表）
+### 11a. pill-list（绿色胶囊列表）
 
 基本版：
 
 ```html
 <section style="margin-bottom:14px;">
   <p style="margin:0 0 6px;">
-    <span style="display:inline-block;font-size:13px;font-weight:700;color:#1D4ED8;background:rgba(5,150,105,0.08);padding:3px 10px;border-radius:999px;"><span style="display:inline-block;width:6px;height:6px;background:#1D4ED8;border-radius:50%;margin-right:5px;vertical-align:middle;"><span leaf=""><br></span></span><span leaf="">{{列表项文字}}</span></span>
+    <span style="display:inline-block;font-size:13px;font-weight:700;color:#059669;background:rgba(5,150,105,0.08);padding:3px 10px;border-radius:999px;"><span style="display:inline-block;width:6px;height:6px;background:#059669;border-radius:50%;margin-right:5px;vertical-align:middle;"><span leaf=""><br></span></span><span leaf="">{{列表项文字}}</span></span>
   </p>
 </section>
 ```
@@ -558,9 +558,9 @@
 ```html
 <section style="margin-bottom:14px;">
   <p style="margin:0 0 6px;">
-    <span style="display:inline-block;font-size:13px;font-weight:700;color:#1D4ED8;background:rgba(5,150,105,0.08);padding:3px 10px;border-radius:999px;"><span style="display:inline-block;width:6px;height:6px;background:#1D4ED8;border-radius:50%;margin-right:5px;vertical-align:middle;"><span leaf=""><br></span></span><span leaf="">{{标题}}</span></span>
+    <span style="display:inline-block;font-size:13px;font-weight:700;color:#059669;background:rgba(5,150,105,0.08);padding:3px 10px;border-radius:999px;"><span style="display:inline-block;width:6px;height:6px;background:#059669;border-radius:50%;margin-right:5px;vertical-align:middle;"><span leaf=""><br></span></span><span leaf="">{{标题}}</span></span>
   </p>
-  <p style="font-size:13px;color:#475569;margin:0;line-height:1.7;text-align:justify;">
+  <p style="font-size:13px;color:#4B5563;margin:0;line-height:1.7;text-align:justify;">
     <span leaf="">{{描述内容}}</span>
   </p>
 </section>
@@ -569,9 +569,9 @@
 ### 11b. flow-cards（三步横排流程卡片）
 
 ```html
-<section style="background:#F8FAFC;padding:16px;border-radius:12px;border:1px solid #F1F5F9;margin-bottom:24px;">
+<section style="background:#F9FAFB;padding:16px;border-radius:12px;border:1px solid #F3F4F6;margin-bottom:24px;">
   <section style="display:flex;align-items:stretch;justify-content:center;gap:6px;">
-    <section style="flex:1;text-align:center;padding:10px 8px;background:linear-gradient(135deg,#1D4ED8,#2563EB);border-radius:8px;">
+    <section style="flex:1;text-align:center;padding:10px 8px;background:linear-gradient(135deg,#059669,#10B981);border-radius:8px;">
       <p style="font-size:13px;font-weight:800;color:#fff;margin:0 0 3px;">
         <span leaf="">{{步骤1标题}}</span>
       </p>
@@ -579,30 +579,30 @@
         <span leaf="">{{步骤1描述}}</span>
       </p>
     </section>
-    <section style="display:flex;align-items:center;color:#BFDBFE;font-size:14px;padding:0 4px;">
+    <section style="display:flex;align-items:center;color:#D1D5DB;font-size:14px;padding:0 4px;">
       <span leaf="">→</span>
     </section>
-    <section style="flex:1;text-align:center;padding:10px 8px;background:#fff;border:1px solid #DBEAFE;border-radius:8px;">
-      <p style="font-size:13px;font-weight:800;color:#0F172A;margin:0 0 3px;">
+    <section style="flex:1;text-align:center;padding:10px 8px;background:#fff;border:1px solid #E5E7EB;border-radius:8px;">
+      <p style="font-size:13px;font-weight:800;color:#111827;margin:0 0 3px;">
         <span leaf="">{{步骤2标题}}</span>
       </p>
-      <p style="font-size:10px;color:#94A3B8;margin:0;line-height:1.5;">
+      <p style="font-size:10px;color:#9CA3AF;margin:0;line-height:1.5;">
         <span leaf="">{{步骤2描述}}</span>
       </p>
     </section>
-    <section style="display:flex;align-items:center;color:#BFDBFE;font-size:14px;padding:0 4px;">
+    <section style="display:flex;align-items:center;color:#D1D5DB;font-size:14px;padding:0 4px;">
       <span leaf="">→</span>
     </section>
-    <section style="flex:1;text-align:center;padding:10px 8px;background:#fff;border:1px solid #BFDBFE;border-radius:8px;">
-      <p style="font-size:13px;font-weight:800;color:#1D4ED8;margin:0 0 3px;">
+    <section style="flex:1;text-align:center;padding:10px 8px;background:#fff;border:1px solid #A7F3D0;border-radius:8px;">
+      <p style="font-size:13px;font-weight:800;color:#059669;margin:0 0 3px;">
         <span leaf="">{{步骤3标题}}</span>
       </p>
-      <p style="font-size:10px;color:#94A3B8;margin:0;line-height:1.5;">
+      <p style="font-size:10px;color:#9CA3AF;margin:0;line-height:1.5;">
         <span leaf="">{{步骤3描述}}</span>
       </p>
     </section>
   </section>
-  <p style="font-size:12px;color:#94A3B8;text-align:center;margin:12px 0 0;letter-spacing:0.5px;">
+  <p style="font-size:12px;color:#9CA3AF;text-align:center;margin:12px 0 0;letter-spacing:0.5px;">
     <span leaf="">{{底部说明文字}}</span>
   </p>
 </section>
@@ -613,9 +613,9 @@
 ### 11c. three-col-cards（三列对比卡片）
 
 ```html
-<section style="background:#F8FAFC;padding:16px;border-radius:12px;border:1px solid #F1F5F9;margin-bottom:28px;">
+<section style="background:#F9FAFB;padding:16px;border-radius:12px;border:1px solid #F3F4F6;margin-bottom:28px;">
   <section style="display:flex;align-items:stretch;justify-content:center;gap:6px;">
-    <section style="flex:1;text-align:center;padding:10px 8px;background:linear-gradient(135deg,#1D4ED8,#2563EB);border-radius:8px;">
+    <section style="flex:1;text-align:center;padding:10px 8px;background:linear-gradient(135deg,#059669,#10B981);border-radius:8px;">
       <p style="font-size:13px;font-weight:800;color:#fff;margin:0 0 3px;">
         <span leaf="">{{卡片1标题}}</span>
       </p>
@@ -623,19 +623,19 @@
         <span leaf="">{{卡片1描述}}</span>
       </p>
     </section>
-    <section style="flex:1;text-align:center;padding:10px 8px;background:#fff;border:1px solid #DBEAFE;border-radius:8px;">
-      <p style="font-size:13px;font-weight:800;color:#0F172A;margin:0 0 3px;">
+    <section style="flex:1;text-align:center;padding:10px 8px;background:#fff;border:1px solid #E5E7EB;border-radius:8px;">
+      <p style="font-size:13px;font-weight:800;color:#111827;margin:0 0 3px;">
         <span leaf="">{{卡片2标题}}</span>
       </p>
-      <p style="font-size:10px;color:#94A3B8;margin:0;line-height:1.5;">
+      <p style="font-size:10px;color:#9CA3AF;margin:0;line-height:1.5;">
         <span leaf="">{{卡片2描述}}</span>
       </p>
     </section>
-    <section style="flex:1;text-align:center;padding:10px 8px;background:#fff;border:1px solid #DBEAFE;border-radius:8px;">
-      <p style="font-size:13px;font-weight:800;color:#0F172A;margin:0 0 3px;">
+    <section style="flex:1;text-align:center;padding:10px 8px;background:#fff;border:1px solid #E5E7EB;border-radius:8px;">
+      <p style="font-size:13px;font-weight:800;color:#111827;margin:0 0 3px;">
         <span leaf="">{{卡片3标题}}</span>
       </p>
-      <p style="font-size:10px;color:#94A3B8;margin:0;line-height:1.5;">
+      <p style="font-size:10px;color:#9CA3AF;margin:0;line-height:1.5;">
         <span leaf="">{{卡片3描述}}</span>
       </p>
     </section>
@@ -648,24 +648,24 @@
 ```html
 <section style="display:flex;margin-bottom:28px;">
   <section style="display:flex;flex-direction:column;align-items:center;margin-right:16px;flex-shrink:0;">
-    <section style="width:14px;height:14px;border-radius:50%;border:3px solid #1D4ED8;background:#fff;margin-top:4px;box-shadow:0 0 0 2px #fff;">
+    <section style="width:14px;height:14px;border-radius:50%;border:3px solid #059669;background:#fff;margin-top:4px;box-shadow:0 0 0 2px #fff;">
       <span leaf=""><br></span>
     </section>
-    <section style="width:2px;background:#DBEAFE;flex:1;margin-top:4px;min-height:48px;">
+    <section style="width:2px;background:#E5E7EB;flex:1;margin-top:4px;min-height:48px;">
       <span leaf=""><br></span>
     </section>
   </section>
   <section style="flex:1;padding-bottom:12px;">
     <section style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-      <span style="display:inline-block;background:#0F172A;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;"><span leaf="">{{CASE 01}}</span></span>
-      <h4 style="font-size:15px;font-weight:800;color:#0F172A;margin:0;">
+      <span style="display:inline-block;background:#111827;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;"><span leaf="">{{CASE 01}}</span></span>
+      <h4 style="font-size:15px;font-weight:800;color:#111827;margin:0;">
         <span leaf="">{{标题}}</span>
       </h4>
     </section>
-    <p style="font-size:11px;font-weight:600;color:#94A3B8;letter-spacing:1px;margin:0 0 12px;">
+    <p style="font-size:11px;font-weight:600;color:#9CA3AF;letter-spacing:1px;margin:0 0 12px;">
       <span leaf="">{{英文副标题}}</span>
     </p>
-    <p style="font-size:15px;margin:0 0 16px;color:#475569;line-height:1.7;text-align:justify;">
+    <p style="font-size:15px;margin:0 0 16px;color:#4B5563;line-height:1.7;text-align:justify;">
       {{内容}}
     </p>
   </section>
@@ -680,7 +680,7 @@
 
 ```html
 <section style="background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 4px 16px rgba(5,150,105,0.12);margin-bottom:24px;">
-  <p style="font-size:13px;color:#334155;margin:0;line-height:1.8;">
+  <p style="font-size:13px;color:#374151;margin:0;line-height:1.8;">
     {{说明内容}}
   </p>
 </section>
@@ -690,66 +690,66 @@
 
 ```html
 <section style="background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 4px 16px rgba(5,150,105,0.12);margin-bottom:24px;text-align:center;">
-  <p style="font-size:13px;color:#94A3B8;margin:0 0 6px;line-height:1.5;">
+  <p style="font-size:13px;color:#9CA3AF;margin:0 0 6px;line-height:1.5;">
     <span leaf="">{{小字}}</span>
   </p>
   <p style="margin:0;line-height:1.6;">
-    <span style="font-size:15px;color:#1D4ED8;font-weight:bold;border-bottom:3px solid #FEE2E2;padding-bottom:2px;"><span leaf="">{{高亮大字}}</span></span>
+    <span style="font-size:15px;color:#059669;font-weight:bold;border-bottom:3px solid #FDE68A;padding-bottom:2px;"><span leaf="">{{高亮大字}}</span></span>
   </p>
 </section>
 ```
 
 ### 11f. table（表格）
 
-本主题保留 `<table>` 组件（蔚蓝轻卡实测微信可用）；Markdown 表格优先用它，数据密度低时也可改用 11c 三列卡片。
+本主题保留 `<table>` 组件（清新绿色实测微信可用）；Markdown 表格优先用它，数据密度低时也可改用 11c 三列卡片。
 
 ```html
 <section style="margin-bottom:24px;overflow-x:auto;">
   <table style="width:100%;border-collapse:collapse;font-size:13px;">
     <thead>
       <tr>
-        <th style="background:#1D4ED8;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">{{列标题1}}</span></th>
-        <th style="background:#1D4ED8;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">{{列标题2}}</span></th>
-        <th style="background:#1D4ED8;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">{{列标题3}}</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">{{列标题1}}</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">{{列标题2}}</span></th>
+        <th style="background:#059669;color:#fff;font-weight:700;padding:8px 12px;text-align:left;"><span leaf="">{{列标题3}}</span></th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td style="padding:8px 12px;border-bottom:1px solid #DBEAFE;color:#334155;"><span leaf="">{{内容}}</span></td>
-        <td style="padding:8px 12px;border-bottom:1px solid #DBEAFE;color:#334155;"><span leaf="">{{内容}}</span></td>
-        <td style="padding:8px 12px;border-bottom:1px solid #DBEAFE;color:#334155;"><span leaf="">{{内容}}</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">{{内容}}</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">{{内容}}</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;"><span leaf="">{{内容}}</span></td>
       </tr>
       <tr>
-        <td style="padding:8px 12px;border-bottom:1px solid #DBEAFE;color:#334155;background:#F8FAFC;"><span leaf="">{{内容}}</span></td>
-        <td style="padding:8px 12px;border-bottom:1px solid #DBEAFE;color:#334155;background:#F8FAFC;"><span leaf="">{{内容}}</span></td>
-        <td style="padding:8px 12px;border-bottom:1px solid #DBEAFE;color:#334155;background:#F8FAFC;"><span leaf="">{{内容}}</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">{{内容}}</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">{{内容}}</span></td>
+        <td style="padding:8px 12px;border-bottom:1px solid #E5E7EB;color:#374151;background:#F9FAFB;"><span leaf="">{{内容}}</span></td>
       </tr>
     </tbody>
   </table>
 </section>
 ```
 
-偶数行自动带浅灰背景 `#F8FAFC`，列数按实际需求增减。
+偶数行自动带浅灰背景 `#F9FAFB`，列数按实际需求增减。
 
 ### 11g. ordered-list（数字编号列表）
 
 ```html
 <section style="margin-bottom:24px;">
   <section style="display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#1D4ED8;color:#fff;font-size:11px;font-weight:700;border-radius:50%;flex-shrink:0;margin-top:2px;"><span leaf="">1</span></span>
-    <p style="font-size:15px;color:#334155;margin:0;line-height:1.9;flex:1;">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#059669;color:#fff;font-size:11px;font-weight:700;border-radius:50%;flex-shrink:0;margin-top:2px;"><span leaf="">1</span></span>
+    <p style="font-size:15px;color:#374151;margin:0;line-height:1.9;flex:1;">
       <span leaf="">{{列表项内容}}</span>
     </p>
   </section>
   <section style="display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#1D4ED8;color:#fff;font-size:11px;font-weight:700;border-radius:50%;flex-shrink:0;margin-top:2px;"><span leaf="">2</span></span>
-    <p style="font-size:15px;color:#334155;margin:0;line-height:1.9;flex:1;">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#059669;color:#fff;font-size:11px;font-weight:700;border-radius:50%;flex-shrink:0;margin-top:2px;"><span leaf="">2</span></span>
+    <p style="font-size:15px;color:#374151;margin:0;line-height:1.9;flex:1;">
       <span leaf="">{{列表项内容}}</span>
     </p>
   </section>
   <section style="display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;">
-    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#1D4ED8;color:#fff;font-size:11px;font-weight:700;border-radius:50%;flex-shrink:0;margin-top:2px;"><span leaf="">3</span></span>
-    <p style="font-size:15px;color:#334155;margin:0;line-height:1.9;flex:1;">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#059669;color:#fff;font-size:11px;font-weight:700;border-radius:50%;flex-shrink:0;margin-top:2px;"><span leaf="">3</span></span>
+    <p style="font-size:15px;color:#374151;margin:0;line-height:1.9;flex:1;">
       <span leaf="">{{列表项内容}}</span>
     </p>
   </section>
@@ -771,12 +771,12 @@
 ### 12b. video-card（视频容器卡片）
 
 ```html
-<section style="background:#fff;border-radius:16px;padding:12px;margin-bottom:32px;border:2px solid #1D4ED8;box-shadow:0 4px 12px rgba(5,150,105,0.1);">
+<section style="background:#fff;border-radius:16px;padding:12px;margin-bottom:32px;border:2px solid #059669;box-shadow:0 4px 12px rgba(5,150,105,0.1);">
   <section style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-    <span style="width:8px;height:8px;background:#1D4ED8;border-radius:50%;"><span leaf=""><br></span></span>
-    <span style="font-size:11px;color:#1D4ED8;font-weight:700;letter-spacing:1px;"><span leaf="">VIDEO 01</span></span>
+    <span style="width:8px;height:8px;background:#059669;border-radius:50%;"><span leaf=""><br></span></span>
+    <span style="font-size:11px;color:#059669;font-weight:700;letter-spacing:1px;"><span leaf="">VIDEO 01</span></span>
     <span style="flex:1;height:1px;background:linear-gradient(to right,rgba(5,150,105,0.2),transparent);"><span leaf=""><br></span></span>
-    <span style="font-size:11px;color:#94A3B8;"><span leaf="">{{视频描述}}</span></span>
+    <span style="font-size:11px;color:#9CA3AF;"><span leaf="">{{视频描述}}</span></span>
   </section>
   <section style="border-radius:10px;overflow:hidden;">
     <!-- 保留原始视频代码不修改 -->
@@ -793,31 +793,31 @@
 固定文案照写；SVG 图标微信支持，原样保留。
 
 ```html
-<section style="background:radial-gradient(circle at center,#F8FAFC 0%,#FFFFFF 100%);border:1px solid #DBEAFE;border-radius:16px;padding:32px 20px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.03);margin:0 0 24px;">
-  <p style="font-size:13px;font-weight:bold;color:#0F172A;margin-bottom:20px;line-height:1.6;">
+<section style="background:radial-gradient(circle at center,#F9FAFB 0%,#FFFFFF 100%);border:1px solid #E5E7EB;border-radius:16px;padding:32px 20px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.03);margin:0 0 24px;">
+  <p style="font-size:13px;font-weight:bold;color:#111827;margin-bottom:20px;line-height:1.6;">
     <span leaf="">既然看到这里了，如果觉得有用，随手点个赞、在看、转发三连吧。</span>
   </p>
   <section style="display:flex;justify-content:center;gap:24px;margin-bottom:16px;">
-    <section style="text-align:center;cursor:pointer;color:#475569;">
-      <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#fff;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,0.05);border:1px solid #F1F5F9;">
+    <section style="text-align:center;cursor:pointer;color:#4B5563;">
+      <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#fff;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,0.05);border:1px solid #F3F4F6;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
       </section>
       <span style="font-size:10px;font-weight:600;"><span leaf="">点赞</span></span>
     </section>
-    <section style="text-align:center;cursor:pointer;color:#475569;">
-      <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#fff;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,0.05);border:1px solid #F1F5F9;">
+    <section style="text-align:center;cursor:pointer;color:#4B5563;">
+      <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#fff;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,0.05);border:1px solid #F3F4F6;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path></svg>
       </section>
       <span style="font-size:10px;font-weight:600;"><span leaf="">在看</span></span>
     </section>
-    <section style="text-align:center;cursor:pointer;color:#1D4ED8;">
-      <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#EFF6FF;border-radius:12px;box-shadow:0 2px 4px rgba(5,150,105,0.15);border:1px solid #BFDBFE;">
+    <section style="text-align:center;cursor:pointer;color:#059669;">
+      <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#ECFDF5;border-radius:12px;box-shadow:0 2px 4px rgba(5,150,105,0.15);border:1px solid #A7F3D0;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-4a8 8 0 0 1 8-8h8"></path><polyline points="16 2 20 6 16 10"></polyline></svg>
       </section>
       <span style="font-size:10px;font-weight:600;"><span leaf="">转发</span></span>
     </section>
   </section>
-  <p style="font-size:10px;color:#94A3B8;letter-spacing:1px;margin:0;">
+  <p style="font-size:10px;color:#9CA3AF;letter-spacing:1px;margin:0;">
     <span leaf="">THANKS FOR READING</span>
   </p>
 </section>
@@ -840,7 +840,7 @@
 ## 完整文章模板骨架
 
 ```html
-<section style="max-width:677px;margin:0 auto;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#334155;line-height:1.75;letter-spacing:0.5px;overflow-x:hidden;">
+<section style="max-width:677px;margin:0 auto;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#374151;line-height:1.75;letter-spacing:0.5px;overflow-x:hidden;">
 
   <!-- 1. 封面（组件2 cover-breaking，有图/无图二选一） -->
 
@@ -872,8 +872,8 @@
 
 | 层级 | 样式 | 用途 | 频率 |
 |------|------|------|------|
-| **锚点层** | 浅蓝色加粗 6a / 黄底下划线 6d / oneliner-card 9b | 核心概念、产品名、关键结论 | 全文 ≤5 处 |
-| **标记层** | 浅蓝色下划线 6e（默认）/ 黄色渐变高亮 6c | 正文关键词强调 | 每段 1~3 处 |
+| **锚点层** | 绿色加粗 6a / 黄底下划线 6d / oneliner-card 9b | 核心概念、产品名、关键结论 | 全文 ≤5 处 |
+| **标记层** | 绿色下划线 6e（默认）/ 黄色渐变高亮 6c | 正文关键词强调 | 每段 1~3 处 |
 | **容器层** | quote-box 9a / 提示 10x / 胶囊 11a / 卡片 11x | 引用、旁注、提示、结构化信息 | 按需 |
 
 **克制原则**：
@@ -901,7 +901,7 @@
 
 ---
 
-## Markdown → 蔚蓝轻卡排版 映射规则
+## Markdown → 清新绿色排版 映射规则
 
 | Markdown 元素 | 对应组件 | 说明 |
 |---|---|---|
@@ -909,10 +909,10 @@
 | 文章开头 `> 引言` | 组件 9b oneliner-card 或并入封面副标题 | 开头金句 |
 | `## 章节标题` | 组件 4 chapter-title | PART 01/02/03…，末章 /// + LAST |
 | `### 子标题` | 组件 9c subtitle-highlight | 黄色下划线小节标题 |
-| 普通段落 | 组件 5 paragraph | 每段主动标 1~3 处浅蓝色下划线 6e |
-| `**加粗文字**` | 组件 6a 浅蓝色加粗 | 核心概念/品牌名 |
+| 普通段落 | 组件 5 paragraph | 每段主动标 1~3 处绿色下划线 6e |
+| `**加粗文字**` | 组件 6a 绿色加粗 | 核心概念/品牌名 |
 | `==高亮文字==` | 组件 6c 黄色渐变高亮 | 每段 ≤2 处 |
-| `<u>下划线</u>` / `++文字++` | 组件 6e 浅蓝色下划线 | 次要强调 |
+| `<u>下划线</u>` / `++文字++` | 组件 6e 绿色下划线 | 次要强调 |
 | `~~删除线~~` | 组件 6i 删除线灰色 | 被淘汰的概念 |
 | `> 引用段落`（非开头） | 组件 9a quote-box | 灰色虚线框（本主题特征） |
 | 核心金句 | 组件 9b oneliner-card / 9d center-divider | 视觉焦点 |
@@ -921,7 +921,7 @@
 | 技能/工具清单 | 组件 7c skill/tool-label + 11e tool-card | |
 | Prompt 提示词 | 组件 8a prompt-block（短）/ 通用库 1a（长多行） | |
 | 单行命令 | 组件 8b cmd-block | |
-| ` ``` 多行代码块 ``` ` | 通用库 1a 深色（默认）/ 1b 浅色（左竖条换 #1D4ED8） | 每行一个 `<p style="margin:0">` |
+| ` ``` 多行代码块 ``` ` | 通用库 1a 深色（默认）/ 1b 浅色（左竖条换 #059669） | 每行一个 `<p style="margin:0">` |
 | 行内 `` `code` `` | 组件 6g 代码标签 | |
 | 并列要点 | 组件 11a pill-list | |
 | 流程（3 步） | 组件 11b flow-cards | 箭头可换 × 做对比 |

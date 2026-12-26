@@ -16,6 +16,8 @@ interface SettingsState {
   showCustomThemeDialog: boolean
   showBalanceAlert: boolean
   showImgbbDialog: boolean
+  showFeishuDialog: boolean
+  feishuAutoSend: boolean
   imgbbKey: string
   imgbbExpiration: number
   balanceAlertMessage: string
@@ -36,6 +38,7 @@ interface SettingsState {
   saveImgbbConfig: (apiKey: string, expiration: number) => void
   clearImgbbConfig: () => void
   setShowImgbbDialog: (show: boolean) => void
+  setShowFeishuDialog: (show: boolean, autoSend?: boolean) => void
 }
 
 export const useSettingsStore = create<SettingsState>((set, get) => ({
@@ -49,6 +52,8 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   showBalanceAlert: false,
   balanceAlertMessage: '',
   showImgbbDialog: false,
+  showFeishuDialog: false,
+  feishuAutoSend: false,
   imgbbKey: '',
   imgbbExpiration: 0,
   keyVersion: 0,
@@ -137,6 +142,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   setShowCustomThemeDialog: (show) => set({ showCustomThemeDialog: show }),
   setShowBalanceAlert: (show, message) => set({ showBalanceAlert: show, balanceAlertMessage: message || '' }),
   setShowImgbbDialog: (show) => set({ showImgbbDialog: show }),
+  setShowFeishuDialog: (show, autoSend = false) => set({ showFeishuDialog: show, feishuAutoSend: show ? autoSend : false }),
 
   loadImgbbConfig: () => {
     const apiKey = getSecret('imgbb_api_key') || ''

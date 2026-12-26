@@ -2,7 +2,7 @@ import { useEditorStore } from "../../store/useEditorStore"
 import { useSettingsStore } from "../../store/useSettingsStore"
 import { RichTextEditor } from "../editor/RichTextEditor"
 import { htmlToMarkdown } from "../../lib/markdown/turndown"
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect, type CSSProperties } from "react"
 import { streamChat, generateImage } from "../../lib/llm/client"
 import { getProvider } from "../../lib/llm/providers"
 import { uploadImage } from "../../lib/storage/imgUpload"
@@ -41,7 +41,7 @@ function escapeHtml(text: string): string {
     .replace(/'/g, '&#039;')
 }
 
-export function LeftPanel() {
+export function LeftPanel({ style }: { style?: CSSProperties }) {
   const richTextHtml = useEditorStore((s) => s.richTextHtml)
   const markdown = useEditorStore((s) => s.markdown)
   const generatedHtml = useEditorStore((s) => s.generatedHtml)
@@ -281,182 +281,210 @@ export function LeftPanel() {
   }
 
   return (
-    <div className="flex w-[35%] min-w-[260px] flex-col overflow-hidden rounded-xl border border-app-border bg-app-surface shadow-sm">
-      <div className="flex h-12 items-center justify-between border-b border-app-border px-4">
-        <span className="flex items-center gap-1.5 text-xs font-semibold text-app-text">
-          <span className="h-3.5 w-0.5 rounded-full bg-app-accent-red" />
+    <aside className="panel min-w-0 shrink-0" style={style}>
+      <div className="panel-header">
+        <span className="panel-title">
+          <span className="panel-title-mark-red" />
           文案内容
+          <span className="ml-1 text-[11px] font-normal" style={{ color: "var(--app-text-tertiary)" }}>
+            {richTextHtml ? `${countChars(richTextHtml)} 字` : "编辑原文"}
+          </span>
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <button
             onClick={() => setShowImgbbDialog(true)}
-            className={`flex cursor-pointer items-center rounded-lg border px-3 py-1.5 text-[11px] font-medium transition ${
+            className="flex h-8 items-center gap-1.5 rounded-[10px] border px-2.5 text-[11px] font-medium"
+            style={
               imgbbKey
-                ? 'border-app-accent/30 bg-app-surface text-app-accent hover:bg-app-accent-light'
-                : 'border-app-border bg-app-surface text-app-text-secondary hover:bg-app-hover'
-            }`}
+                ? { borderColor: "rgba(30,64,175,0.22)", background: "var(--app-accent-light)", color: "var(--app-accent-text)" }
+                : { borderColor: "var(--app-border)", background: "var(--app-surface)", color: "var(--app-text-secondary)" }
+            }
             title="图床配置"
           >
-            {imgbbKey ? '已配置图片API' : '配置图床API'}
+            <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>
+            {imgbbKey ? "图床已配置" : "配置图床"}
           </button>
-          <span className="ml-0.5 text-[10px] text-app-text-tertiary">
-             {richTextHtml ? `${countChars(richTextHtml)} 字` : '编辑原文'}
-           </span>
-           <button
-             onClick={() => setClearConfirmOpen(true)}
-             disabled={!richTextHtml && !markdown && !generatedHtml}
-             className="flex h-6 w-6 items-center justify-center rounded-md border border-app-border bg-app-surface text-app-text-tertiary transition hover:bg-red-50 hover:text-red-500 hover:border-red-200 disabled:cursor-not-allowed disabled:opacity-30"
-             title="清空全部内容"
-           >
-             <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6M10 11v6M14 11v6" /></svg>
-           </button>
-           <button
-             onClick={() => setLeftPanelOpen(false)}
-            className="flex h-6 w-6 items-center justify-center rounded-md border border-app-border bg-app-surface text-app-text-tertiary transition hover:bg-app-hover hover:text-app-text"
+          <button
+            onClick={() => setClearConfirmOpen(true)}
+            disabled={!richTextHtml && !markdown && !generatedHtml}
+            className="icon-btn"
+            title="清空全部内容"
+          >
+            <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6M10 11v6M14 11v6" /></svg>
+          </button>
+          <button
+            onClick={() => setLeftPanelOpen(false)}
+            className="icon-btn"
             title="收起左侧面板"
           >
-            <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M20 4v16M15 5l-7 7 7 7" /></svg>
+            <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M20 4v16M15 5l-7 7 7 7" /></svg>
           </button>
         </div>
-        </div>
-      <div className="relative flex-1 overflow-hidden">
+      </div>
+
+      <div className="relative min-h-0 flex-1 overflow-hidden">
         <RichTextEditor />
-        {/* 推理/思考内容浮动显示 */}
         {reasoningText && (
-          <div className="absolute inset-0 z-10 overflow-y-auto bg-white/95 px-4 py-3">
-            <pre className="m-0 text-[10px] leading-relaxed text-gray-400 font-sans whitespace-pre-wrap" style={{ fontFamily: 'inherit' }}>
+          <div className="absolute inset-0 z-10 overflow-y-auto px-4 py-3" style={{ background: "rgba(255,255,255,0.96)" }}>
+            <pre className="m-0 whitespace-pre-wrap text-[10px] leading-relaxed text-gray-400" style={{ fontFamily: "inherit" }}>
               {reasoningText}
             </pre>
           </div>
         )}
       </div>
-      <div className="border-t border-app-border px-3 py-1.5">
+
+      <div className="shrink-0 px-3 pt-2.5">
         <button
           onClick={handleConvert}
           disabled={!richTextHtml}
-          className={`flex w-full items-center justify-center gap-2 rounded-lg py-1.5 text-xs font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-40 ${
-            converted ? 'bg-emerald-600' : 'bg-app-accent hover:opacity-90'
-          }`}
+          className="btn w-full"
+          style={
+            converted
+              ? { background: "#059669", color: "#fff", boxShadow: "0 6px 14px -8px rgba(5,150,105,.7)" }
+              : { background: "var(--app-accent-light)", color: "var(--app-accent-text)", borderColor: "rgba(30,64,175,0.18)" }
+          }
         >
-          {converted ? '转换完成 ✓' : '转换为 Markdown →'}
+          {converted ? "转换完成 ✓" : "转换为 Markdown"}
+          {!converted && (
+            <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" /></svg>
+          )}
         </button>
       </div>
 
-      <div className="border-t border-dashed border-app-border px-3 py-2">
-        {/* 模式切换：文案 / 配图 */}
-        <div className="mb-2 flex items-center gap-1">
-          {([
-            { id: 'text' as const, label: '✍️ 文案', title: 'AI 生成文章文案（文本模型）' },
-            { id: 'image' as const, label: '🎨 配图', title: 'AI 文生图（生图模型）' },
-          ]).map((m) => (
+      <div className="shrink-0 px-3 pb-3 pt-2.5">
+        <div
+          className="rounded-[14px] border p-2.5"
+          style={{
+            borderColor: "var(--app-border)",
+            background: "linear-gradient(180deg, #fbfdff 0%, #f3f7ff 100%)",
+          }}
+        >
+          <div className="mb-2 flex items-center justify-between">
+            <div className="flex items-center gap-0.5 rounded-[10px] border p-0.5" style={{ borderColor: "var(--app-border)", background: "var(--app-surface)" }}>
+              {([
+                { id: "text" as const, label: "文案", title: "AI 生成文章文案（文本模型）", icon: <svg className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" /></svg> },
+                { id: "image" as const, label: "配图", title: "AI 文生图（生图模型）", icon: <svg className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A1.5 1.5 0 0021.75 19.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v13.5A1.5 1.5 0 003.75 21z" /></svg> },
+              ]).map((m) => (
+                <button
+                  key={m.id}
+                  onClick={() => setAiMode(m.id)}
+                  title={m.title}
+                  className="flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-[11px] font-medium"
+                  style={
+                    aiMode === m.id
+                      ? { background: "var(--app-accent)", color: "#fff", boxShadow: "var(--shadow-btn)" }
+                      : { color: "var(--app-text-secondary)" }
+                  }
+                >
+                  {m.icon}
+                  {m.label}
+                </button>
+              ))}
+            </div>
+            <span className="flex items-center gap-1 text-[10px] font-medium" style={{ color: "var(--app-text-tertiary)" }}>
+              {aiMode === "image" && <span className="h-1.5 w-1.5 rounded-full" style={{ background: "var(--app-accent-red)" }} />}
+              {aiMode === "image" ? "文生图" : "AI 写作"}
+            </span>
+          </div>
+
+          <div className="relative">
+            <textarea
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault()
+                  if (generating) handleStop()
+                  else if (aiMode === "image") handleGenerateImage()
+                  else handleGenerate()
+                }
+              }}
+              placeholder={aiMode === "image" ? "描述想要的配图，例如：扁平插画风格的公众号封面，浅蓝底色…" : "输入主题或提示词，让 AI 帮你生成文章文案…"}
+              rows={2}
+              className="w-full resize-none rounded-[12px] border bg-white px-3 py-2.5 pb-9 pr-10 text-[12px] leading-relaxed text-app-text outline-none placeholder:text-app-text-tertiary"
+              style={{
+                borderColor: generating ? "rgba(30,64,175,0.45)" : "var(--app-border)",
+                boxShadow: generating ? "0 0 0 3px rgba(30,64,175,0.10)" : undefined,
+              }}
+            />
+            {generating && (
+              <div className="pointer-events-none absolute inset-0 rounded-[12px] ring-2 ring-app-accent/20" />
+            )}
+            {generating && (
+              <div className="absolute bottom-1.5 left-3 flex items-center gap-1.5">
+                <span className="flex items-center gap-1 text-[10px] font-medium" style={{ color: "var(--app-accent)" }}>
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: "var(--app-accent)" }} />
+                  {genProgress}{".".repeat(dotCount)}
+                </span>
+              </div>
+            )}
             <button
-              key={m.id}
-              onClick={() => setAiMode(m.id)}
-              title={m.title}
-              className={`rounded-lg border px-2.5 py-1 text-[10px] font-medium transition ${
-                aiMode === m.id
-                  ? 'border-app-accent bg-app-accent-light text-app-accent-text'
-                  : 'border-app-border bg-app-surface text-app-text-secondary hover:bg-app-hover'
-              }`}
+              onClick={generating ? handleStop : aiMode === "image" ? handleGenerateImage : handleGenerate}
+              disabled={!generating && !prompt.trim()}
+              className="absolute bottom-1.5 right-1.5 flex h-7 w-7 items-center justify-center rounded-[9px] text-white transition-transform active:scale-90 disabled:cursor-not-allowed disabled:opacity-30"
+              style={{
+                background: generating
+                  ? "linear-gradient(180deg, #f92a4d, var(--app-accent-red))"
+                  : "linear-gradient(180deg, #2449c4, var(--app-accent))",
+                boxShadow: "var(--shadow-btn)",
+              }}
+              title={generating ? "停止" : "发送"}
             >
-              {m.label}
-              {m.id === 'image' && <span className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-app-accent-red align-middle" />}
+              {generating ? (
+                <svg className="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 16 16">
+                  <rect x="3" y="3" width="4" height="10" rx="0.8" />
+                  <rect x="9" y="3" width="4" height="10" rx="0.8" />
+                </svg>
+              ) : (
+                <svg className="h-3.5 w-3.5 text-white" fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+                </svg>
+              )}
             </button>
-          ))}
-        </div>
-        <div className="relative">
-          <textarea
-            value={prompt}
-            onChange={(e) => setPrompt(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault()
-                if (generating) handleStop()
-                else if (aiMode === 'image') handleGenerateImage()
-                else handleGenerate()
-              }
-            }}
-            placeholder={aiMode === 'image' ? '描述想要的配图，如：扁平插画风格的封面图，蓝绿配色…' : '输入提示词，让 AI 帮你生成文案…'}
-            rows={2}
-            className={`w-full resize-none rounded-xl border bg-app-surface px-3 py-2.5 pb-9 pr-10 text-xs text-app-text outline-none transition placeholder:text-app-text-tertiary disabled:opacity-40 ${
-              generating
-                ? 'border-app-accent/50 ring-1 ring-app-accent/20'
-                : 'border-app-border focus:border-app-accent focus:ring-1 focus:ring-app-accent/30'
-            }`}
-          />
-          {/* 生成中的脉冲动画光晕 */}
-          {generating && (
-            <div className="pointer-events-none absolute inset-0 rounded-xl ring-2 ring-app-accent/30 ring-offset-1 animate-pulse" />
-          )}
-          {/* 生成中的状态指示条 */}
-          {generating && (
-            <div className="absolute bottom-1 left-3 flex items-center gap-1.5">
-              <span className="flex items-center gap-1 text-[10px] text-app-accent">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-app-accent" />
-                {genProgress}{'.'.repeat(dotCount)}
-              </span>
+          </div>
+
+          {aiMode === "image" && (imgUrl || imgMsg) && (
+            <div className="mt-2 rounded-[12px] border bg-white p-2" style={{ borderColor: "var(--app-border)" }}>
+              {imgUrl && (
+                <>
+                  <div className="max-h-40 overflow-hidden rounded-lg bg-white">
+                    <img src={imgUrl} alt="AI 生成配图" className="max-h-40 w-full object-contain" />
+                  </div>
+                  <div className="mt-1.5 flex items-center gap-2">
+                    <button
+                      onClick={handleInsertImage}
+                      disabled={imgInserted}
+                      className="btn btn-primary flex-1"
+                      style={imgInserted ? { background: "#059669" } : undefined}
+                    >
+                      {imgInserted ? "已插入文章末尾 ✓" : "插入文章末尾"}
+                    </button>
+                    <button
+                      onClick={handleGenerateImage}
+                      disabled={generating}
+                      className="btn btn-secondary"
+                    >
+                      重新生成
+                    </button>
+                  </div>
+                </>
+              )}
+              {imgMsg && (
+                <p className="mt-1 text-[10px] leading-relaxed text-app-text-tertiary">{imgMsg}</p>
+              )}
             </div>
           )}
-          <button
-            onClick={generating ? handleStop : aiMode === 'image' ? handleGenerateImage : handleGenerate}
-            disabled={!generating && !prompt.trim()}
-            className={`absolute bottom-2 right-2 flex h-7 w-7 items-center justify-center rounded-lg shadow-sm transition-all duration-200 hover:shadow-md active:scale-90 disabled:cursor-not-allowed disabled:opacity-30 ${
-              generating
-                ? 'bg-red-500 hover:bg-red-600'
-                : 'bg-app-accent text-white hover:brightness-110'
-            }`}
-            title={generating ? '停止' : '发送'}
-          >
-            {generating ? (
-              <svg className="h-3.5 w-3.5 text-white" fill="currentColor" viewBox="0 0 16 16">
-                <rect x="3" y="3" width="4" height="10" rx="0.8" />
-                <rect x="9" y="3" width="4" height="10" rx="0.8" />
-              </svg>
-            ) : (
-              <svg className="h-4 w-4 text-white" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
-              </svg>
-            )}
-          </button>
-        </div>
 
-        {/* AI 配图结果预览 */}
-        {aiMode === 'image' && (imgUrl || imgMsg) && (
-          <div className="mt-2 rounded-xl border border-app-border bg-app-hover p-2">
-            {imgUrl && (
-              <>
-                <div className="max-h-40 overflow-hidden rounded-lg bg-white">
-                  <img src={imgUrl} alt="AI 生成配图" className="max-h-40 w-full object-contain" />
-                </div>
-                <div className="mt-1.5 flex items-center gap-2">
-                  <button
-                    onClick={handleInsertImage}
-                    disabled={imgInserted}
-                    className={`flex-1 rounded-lg py-1.5 text-[11px] font-semibold text-white transition disabled:opacity-60 ${
-                      imgInserted ? 'bg-emerald-600' : 'bg-app-accent hover:opacity-90'
-                    }`}
-                  >
-                    {imgInserted ? '已插入文章 ✓' : '插入文章末尾'}
-                  </button>
-                  <button
-                    onClick={handleGenerateImage}
-                    disabled={generating}
-                    className="rounded-lg border border-app-border px-3 py-1.5 text-[11px] font-medium text-app-text-secondary transition hover:bg-app-surface disabled:opacity-40"
-                  >
-                    重新生成
-                  </button>
-                </div>
-              </>
-            )}
-            {imgMsg && (
-              <p className="mt-1 text-[10px] leading-relaxed text-app-text-tertiary">{imgMsg}</p>
-            )}
-          </div>
-        )}
+          <p className="mt-2 px-0.5 text-[10px]" style={{ color: "var(--app-text-tertiary)" }}>
+            <span className="kbd mr-1">Enter</span> 发送
+            <span className="mx-1 opacity-40">·</span>
+            <span className="kbd mr-1">Shift</span>+<span className="kbd mx-0.5">Enter</span> 换行
+          </p>
+        </div>
       </div>
 
       {showImgbbDialog && <ImgbbDialog />}
-    </div>
+    </aside>
   )
 }
 
@@ -468,11 +496,11 @@ function ImgbbDialog() {
   const setShowImgbbDialog = useSettingsStore((s) => s.setShowImgbbDialog)
   const [key, setKey] = useState(imgbbKey)
   const [showKey, setShowKey] = useState(false)
-  const [expirePreset, setExpirePreset] = useState('')
-  const [customDays, setCustomDays] = useState('')
+  const [expirePreset, setExpirePreset] = useState("")
+  const [customDays, setCustomDays] = useState("")
 
   const calcExpiration = (): number => {
-    if (expirePreset === 'custom' && customDays) return parseInt(customDays) * 86400
+    if (expirePreset === "custom" && customDays) return parseInt(customDays) * 86400
     if (expirePreset) return parseInt(expirePreset)
     return 0
   }
@@ -482,83 +510,77 @@ function ImgbbDialog() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={() => setShowImgbbDialog(false)}>
-      <div className="flex w-80 flex-col rounded-2xl bg-app-surface p-5 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-900/35 backdrop-blur-[3px]" onClick={() => setShowImgbbDialog(false)}>
+      <div className="dialog-card w-[400px] p-5" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between">
           <span className="text-sm font-semibold text-app-text">ImgBB 图床配置</span>
-          <button onClick={() => setShowImgbbDialog(false)} className="flex h-6 w-6 items-center justify-center rounded-md text-app-text-tertiary transition hover:bg-app-hover">
-            <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          <button onClick={() => setShowImgbbDialog(false)} className="icon-btn h-7 w-7">
+            <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
         </div>
-        <div className="mt-3 rounded-xl border border-app-border bg-app-hover p-3 text-xs leading-relaxed text-app-text-secondary">
+        <div className="mt-3 rounded-xl border p-3 text-[11.5px] leading-relaxed text-app-text-secondary" style={{ borderColor: "var(--app-border)", background: "var(--app-hover)" }}>
           <p>图片属于您的隐私文件，建议自行注册图床账号来管理图片。</p>
           <p className="mt-1.5">ImgBB 提供免费图片托管，注册后即可获取 API Key 使用。</p>
-          <a href="https://imgbb.com/" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 font-medium text-app-accent hover:underline">前往注册 →</a>
+          <a href="https://imgbb.com/" target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex items-center gap-1 font-medium text-app-accent hover:underline">前往注册 →</a>
         </div>
         <div className="mt-4 space-y-3">
           <div>
-            <label className="mb-1 block text-[11px] font-medium text-app-text-secondary">API Key</label>
+            <label className="mb-1.5 block text-[11px] font-medium text-app-text-secondary">API Key</label>
             <div className="flex items-center gap-2">
               <input
-                type={showKey ? 'text' : 'password'}
+                type={showKey ? "text" : "password"}
                 value={key}
                 onChange={(e) => setKey(e.target.value)}
-                placeholder="输入 imgbb API Key"
-                className="flex-1 rounded-lg border border-app-border bg-app-surface px-3 py-2 text-xs text-app-text outline-none transition focus:border-app-accent"
+                placeholder="输入 ImgBB API Key"
+                className="input-base flex-1"
               />
-              <button
-                onClick={() => setShowKey(!showKey)}
-                className="rounded-lg border border-app-border px-3 py-2 text-xs text-app-text-secondary hover:bg-app-hover"
-              >
-                {showKey ? '隐藏' : '显示'}
+              <button onClick={() => setShowKey(!showKey)} className="btn btn-secondary">
+                {showKey ? "隐藏" : "显示"}
               </button>
             </div>
           </div>
           <div>
-            <label className="mb-1 block text-[11px] font-medium text-app-text-secondary">过去时长，默认无限时长(可选)</label>
-            <div className="flex gap-1.5">
+            <label className="mb-1.5 block text-[11px] font-medium text-app-text-secondary">过期时长（默认无限时长）</label>
+            <div className="flex flex-wrap gap-1.5">
               {[
-                { label: '6小时', value: '21600' },
-                { label: '1天', value: '86400' },
-                { label: '3天', value: '259200' },
+                { label: "6 小时", value: "21600" },
+                { label: "1 天", value: "86400" },
+                { label: "3 天", value: "259200" },
               ].map((p) => (
                 <button
                   key={p.value}
-                  onClick={() => { setExpirePreset(expirePreset === p.value ? '' : p.value); setCustomDays('') }}
-                  className={`rounded-md border px-2.5 py-1 text-[10px] font-medium transition ${
-                    expirePreset === p.value ? 'border-app-accent bg-app-accent-light text-app-accent' : 'border-app-border text-app-text-secondary hover:bg-app-hover'
-                  }`}
+                  onClick={() => { setExpirePreset(expirePreset === p.value ? "" : p.value); setCustomDays("") }}
+                  className="h-7 rounded-lg border px-2.5 text-[11px] font-medium"
+                  style={expirePreset === p.value ? { borderColor: "var(--app-accent)", background: "var(--app-accent-light)", color: "var(--app-accent-text)" } : { borderColor: "var(--app-border)", color: "var(--app-text-secondary)" }}
                 >
                   {p.label}
                 </button>
               ))}
-            </div>
-            <div className="mt-1.5 flex items-center gap-2">
               <button
-                onClick={() => { setExpirePreset(expirePreset === 'custom' ? '' : 'custom'); if (expirePreset !== 'custom') setCustomDays('') }}
-                className={`rounded-md border px-2.5 py-1 text-[10px] font-medium transition ${
-                  expirePreset === 'custom' ? 'border-app-accent bg-app-accent-light text-app-accent' : 'border-app-border text-app-text-secondary hover:bg-app-hover'
-                }`}
+                onClick={() => { setExpirePreset(expirePreset === "custom" ? "" : "custom"); if (expirePreset !== "custom") setCustomDays("") }}
+                className="h-7 rounded-lg border px-2.5 text-[11px] font-medium"
+                style={expirePreset === "custom" ? { borderColor: "var(--app-accent)", background: "var(--app-accent-light)", color: "var(--app-accent-text)" } : { borderColor: "var(--app-border)", color: "var(--app-text-secondary)" }}
               >
                 自定义
               </button>
-              {expirePreset === 'custom' && (
+              {expirePreset === "custom" && (
                 <div className="flex items-center gap-1">
                   <input
                     value={customDays}
-                    onChange={(e) => setCustomDays(e.target.value.replace(/\D/g, ''))}
-                    placeholder="天内"
-                    className="w-14 rounded-md border border-app-border bg-app-hover px-2 py-1 text-[10px] text-app-text outline-none transition focus:border-app-accent"
+                    onChange={(e) => setCustomDays(e.target.value.replace(/\D/g, ""))}
+                    placeholder="天数"
+                    className="h-7 w-16 rounded-lg border px-2 text-[11px] text-app-text outline-none"
+                    style={{ borderColor: "var(--app-border)" }}
                   />
-                  <span className="ml-0.5 text-[10px] text-app-text-tertiary">天</span>
+                  <span className="text-[11px] text-app-text-tertiary">天</span>
                 </div>
               )}
             </div>
           </div>
         </div>
         <div className="mt-5 flex items-center justify-end gap-2">
-          <button onClick={() => setShowImgbbDialog(false)} className="rounded-lg border border-app-border px-4 py-1.5 text-[11px] font-medium text-app-text-secondary transition hover:bg-app-hover">取消</button>
-          <button onClick={handleSave} className="rounded-lg bg-app-accent px-4 py-1.5 text-[11px] font-semibold text-white transition hover:opacity-90">保存</button>
+          <button onClick={() => setShowImgbbDialog(false)} className="btn btn-secondary">取消</button>
+          <button onClick={handleSave} className="btn btn-primary">保存</button>
         </div>
       </div>
     </div>

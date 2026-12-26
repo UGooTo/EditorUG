@@ -53,3 +53,8 @@ verify_*.png
 # unrelated local archives
 sg00/
 docs/
+
+.playwright-cli/
+
+# local built test binaries
+EditorUG*.exe

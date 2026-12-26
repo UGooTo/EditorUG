@@ -123,7 +123,7 @@ export async function buildCustomThemePrompt(
     "这 6 种行内变体是排版时正文标记（加粗/下划线/高亮/删除线/代码/强调色）的唯一映射目标，禁止缺失或用普通段落冒充。\n" +
     "**目录规则**：自定义主题一律不生成目录组件。不要在主题中包含任何形式的目录/导读/本文看点组件。\n" +
     "每个带图片槽位的组件都提供纯文字版变体。\n" +
-    "**底部互动区（footer-cta 必选）**：严格遵循蔚蓝轻卡主题 13a 的结构，分两个独立区域：\n" +
+    "**底部互动区（footer-cta 必选）**：严格遵循清新绿色主题 13a 的结构，分两个独立区域：\n" +
     "  **区域一（作者签名区）**：以正文段落形式放在 footer-cta 之前，用 `我是 {{作者名}}，{{一句话简介}}`\n" +
     "  **区域二（互动卡片 — 细边框容器）**：用 `<section style=\"border:1px solid 主题分割线色;border-radius:16px;padding:32px 20px;text-align:center;margin:0 0 24px;\">` 包裹，容器内按顺序包含：\n" +
     "    · 引导文案：`<p style=\"font-size:13px;font-weight:bold;line-height:1.6;color:#111827;margin-bottom:20px;\">既然看到这里了，如果觉得有用，随手点个赞、在看、转发三连吧。</span></p>`（措辞可微调）\n" +
@@ -131,7 +131,7 @@ export async function buildCustomThemePrompt(
     "    · 每个图标内：40×40px 圆形白色容器 `<span style=\"display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:#fff;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,0.05);border:1px solid #F3F4F6;\">` 包裹 SVG + 下方 `<span style=\"display:block;font-size:10px;font-weight:600;text-align:center;margin-top:6px;\">` 文字标签\n" +
     "    · 转发图标容器色改为主题主色：`color:主题主色`、`background:主题浅底色`、`border-color:主题主色半透明`、`box-shadow:0 2px 4px 主题主色半透明`\n" +
     "    · 底部 `<p style=\"font-size:10px;color:#9CA3AF;letter-spacing:1px;margin:0;\">THANKS FOR READING</p>`\n" +
-    "  SVG 图标代码原样复制下方蔚蓝轻卡的三个图标，禁止自己画或换图标：\n" +
+    "  SVG 图标代码原样复制下方清新绿色的三个图标，禁止自己画或换图标：\n" +
     "  点赞：`<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3\"></path></svg>`\n" +
     "  在看：`<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><circle cx=\"12\" cy=\"12\" r=\"3\"></circle><path d=\"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z\"></path></svg>`\n" +
     "  转发：`<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 18v-4a8 8 0 0 1 8-8h8\"></path><polyline points=\"16 2 20 6 16 10\"></polyline></svg>`\n\n" +

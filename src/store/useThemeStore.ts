@@ -20,7 +20,7 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
   builtinThemes: BUILTIN_THEMES,
   customThemes: [],
   selectedThemeId: localStorage.getItem('gzh_selected_theme') || BUILTIN_THEMES[0].id,
-  websiteThemeId: localStorage.getItem('gzh_website_theme') || 'moyu-green',
+  websiteThemeId: localStorage.getItem('gzh_ui_skin') || 'editorug',
 
   loadCustomThemes: async () => {
     const customs = await getCustomThemes()
@@ -33,7 +33,7 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
   },
 
   setWebsiteTheme: (id: string) => {
-    localStorage.setItem('gzh_website_theme', id)
+    localStorage.setItem('gzh_ui_skin', id)
     set({ websiteThemeId: id })
   },
 

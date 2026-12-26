@@ -1,8 +1,8 @@
-# 公众号排版组件库 —— 深蓝手记
+# 公众号排版组件库 —— 橄榄手记
 
-> **使用说明**：本组件库为「深蓝手记」主题，所有组件使用**内联样式**，可直接复制粘贴到微信公众号编辑器。
+> **使用说明**：本组件库为「橄榄手记」主题，所有组件使用**内联样式**，可直接复制粘贴到微信公众号编辑器。
 >
-> **设计风格**：内刊/编辑部手记质感——浅白蓝纸感底 + 深蓝强调 + 蓝灰边框，红色作画龙点睛的强调色，深红作次强调/进行中状态色。信息密度偏高、分节形式多样（刊头条/期号徽章/前导词标题交替使用），适合系统性说明文档、深度评测、案例复盘一类内容，气质克制、理性、略带"内部资料"的严肃感。
+> **设计风格**：内刊/编辑部手记质感——米白纸感底 + 墨黑强调 + 橄榄灰边框，橙色作画龙点睛的强调色，陶土棕作次强调/进行中状态色。信息密度偏高、分节形式多样（刊头条/期号徽章/前导词标题交替使用），适合系统性说明文档、深度评测、案例复盘一类内容，气质克制、理性、略带"内部资料"的严肃感。
 >
 > **公众号平台限制须知**：
 > - ❌ 不支持 `<style>`/`<script>`、CSS class/id、`position:fixed/absolute`、`float`、`@media`/`@keyframes`、`display:grid`
@@ -19,17 +19,17 @@
 ## 设计变量速查表
 
 ```
-主题墨色（强调/CTA/深底）：      #172554
-标题色：                       #0F172A
-正文色：                       #334155
-次要文字：                     #475569
-弱化文字：                     #64748B
-边框/分隔线：                   #94A3B8
-米白背景：                     #F8FBFF
-浅橄榄灰背景：                   #EFF6FF
-标签浅底：                     #DBEAFE
-强调橙（关键词下划线/前导词/CTA）： #E71438
-陶土棕装饰（进行中/次强调）：       #FECACA（配边框 #B91C1C）
+主题墨色（强调/CTA/深底）：      #1E1F23
+标题色：                       #23251D
+正文色：                       #4D4F46
+次要文字：                     #65675E
+弱化文字：                     #9EA096
+边框/分隔线：                   #BFC1B7
+米白背景：                     #FDFDF8
+浅橄榄灰背景：                   #EEEFE9
+标签浅底：                     #E5E7E0
+强调橙（关键词下划线/前导词/CTA）： #ED7B2F
+陶土棕装饰（进行中/次强调）：       #D4C9B8（配边框 #B17816）
 正文字号：                     15px
 正文行高：                     1.9
 全局行高：                     1.75
@@ -42,14 +42,14 @@
 
 字体栈：`'IBM Plex Sans',-apple-system,system-ui,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif`
 
-**正文关键词下划线**（对应 theme-index"正文下划线 CSS"列）：`border-bottom:2px solid #E71438;font-weight:600;color:#0F172A;`——直接复用本主题头图卡"强调词"与重点观点卡里已经出现的橙色下划线语言，保持主题内一致。
+**正文关键词下划线**（对应 theme-index"正文下划线 CSS"列）：`border-bottom:2px solid #ED7B2F;font-weight:600;color:#23251D;`——直接复用本主题头图卡"强调词"与重点观点卡里已经出现的橙色下划线语言，保持主题内一致。
 
 ---
 
 ## 组件 1 全局容器
 
 ```html
-<section style="max-width:677px;margin:0 auto;padding:10px;box-sizing:border-box;background:#F8FBFF;color:#334155;font-family:'IBM Plex Sans',-apple-system,system-ui,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;line-height:1.75;">
+<section style="max-width:677px;margin:0 auto;padding:10px;box-sizing:border-box;background:#FDFDF8;color:#4D4F46;font-family:'IBM Plex Sans',-apple-system,system-ui,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;line-height:1.75;">
 
   <!-- 所有组件放在这里，第一个子元素是组件 2 头图卡，其余组件均自带 margin-top:24px -->
 
@@ -65,43 +65,43 @@
 **可替换字段**：`{{内刊标签}}` `{{日期}}` `{{旧标题占位}}`（可选，删除线小字，无需要时整行删除）`{{主标题}}` `{{强调词}}` `{{副标题说明}}` `{{底部摘要}}` `{{标签1}}` `{{标签2}}`
 
 ```html
-<section style="background:#F8FBFF;border:1px solid #94A3B8;border-radius:6px;overflow:hidden;font-family:'IBM Plex Sans',-apple-system,system-ui,sans-serif;">
+<section style="background:#FDFDF8;border:1px solid #BFC1B7;border-radius:6px;overflow:hidden;font-family:'IBM Plex Sans',-apple-system,system-ui,sans-serif;">
   <section style="padding:28px 24px 22px;">
     <section style="display:flex;align-items:center;gap:8px;margin-bottom:22px;">
-      <span style="width:8px;height:8px;background:#172554;border-radius:50%;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
-      <span style="font-size:10px;font-weight:700;letter-spacing:3px;color:#475569;"><span leaf="">{{内刊标签}}</span></span>
-      <span style="flex:1;height:1px;background:#94A3B8;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
-      <span style="font-size:10px;color:#64748B;font-weight:500;font-variant-numeric:tabular-nums;"><span leaf="">{{日期}}</span></span>
+      <span style="width:8px;height:8px;background:#1E1F23;border-radius:50%;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
+      <span style="font-size:10px;font-weight:700;letter-spacing:3px;color:#65675E;"><span leaf="">{{内刊标签}}</span></span>
+      <span style="flex:1;height:1px;background:#BFC1B7;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
+      <span style="font-size:10px;color:#9EA096;font-weight:500;font-variant-numeric:tabular-nums;"><span leaf="">{{日期}}</span></span>
     </section>
     <section style="display:flex;align-items:stretch;gap:18px;">
       <section style="flex:1;min-width:0;">
-        <p style="font-size:14px;color:#64748B;margin:0 0 8px;letter-spacing:0.3px;text-decoration:line-through;"><span leaf="">{{旧标题占位}}</span></p>
-        <p style="font-size:24px;font-weight:800;color:#0F172A;margin:0 0 10px;line-height:1.15;letter-spacing:-0.75px;">
-          <span leaf="">{{主标题}}</span><span style="color:#334155;"><span leaf="">&nbsp;·&nbsp;</span></span><span style="border-bottom:3px solid #DBEAFE;"><span leaf="">{{强调词}}</span></span>
+        <p style="font-size:14px;color:#9EA096;margin:0 0 8px;letter-spacing:0.3px;text-decoration:line-through;"><span leaf="">{{旧标题占位}}</span></p>
+        <p style="font-size:24px;font-weight:800;color:#23251D;margin:0 0 10px;line-height:1.15;letter-spacing:-0.75px;">
+          <span leaf="">{{主标题}}</span><span style="color:#4D4F46;"><span leaf="">&nbsp;·&nbsp;</span></span><span style="border-bottom:3px solid #E5E7E0;"><span leaf="">{{强调词}}</span></span>
         </p>
         <section style="display:flex;align-items:center;gap:4px;margin-bottom:12px;">
-          <span style="width:22px;height:3px;background:#172554;border-radius:2px;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
-          <span style="width:8px;height:3px;background:#94A3B8;border-radius:2px;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
+          <span style="width:22px;height:3px;background:#1E1F23;border-radius:2px;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
+          <span style="width:8px;height:3px;background:#BFC1B7;border-radius:2px;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
         </section>
-        <p style="font-size:13px;color:#475569;margin:0;line-height:1.7;"><span leaf="">{{副标题说明}}</span></p>
+        <p style="font-size:13px;color:#65675E;margin:0;line-height:1.7;"><span leaf="">{{副标题说明}}</span></p>
       </section>
-      <section style="flex-shrink:0;width:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#EFF6FF;border:1px dashed #94A3B8;border-radius:6px;padding:8px;">
+      <section style="flex-shrink:0;width:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#EEEFE9;border:1px dashed #BFC1B7;border-radius:6px;padding:8px;">
         <svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true" style="display:block;">
-          <ellipse cx="32" cy="36" rx="22" ry="18" fill="none" stroke="#334155" stroke-width="2"></ellipse>
-          <circle cx="26" cy="30" r="3" fill="#334155"></circle>
-          <circle cx="38" cy="30" r="3" fill="#334155"></circle>
-          <path d="M28 40 Q32 44 36 40" fill="none" stroke="#334155" stroke-width="1.5"></path>
-          <path d="M12 34 L8 28 M52 34 L56 28" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"></path>
+          <ellipse cx="32" cy="36" rx="22" ry="18" fill="none" stroke="#4D4F46" stroke-width="2"></ellipse>
+          <circle cx="26" cy="30" r="3" fill="#4D4F46"></circle>
+          <circle cx="38" cy="30" r="3" fill="#4D4F46"></circle>
+          <path d="M28 40 Q32 44 36 40" fill="none" stroke="#4D4F46" stroke-width="1.5"></path>
+          <path d="M12 34 L8 28 M52 34 L56 28" stroke="#BFC1B7" stroke-width="2" stroke-linecap="round"></path>
         </svg>
-        <span style="font-size:8px;font-weight:700;color:#64748B;letter-spacing:1px;margin-top:4px;"><span leaf="">DOODLE</span></span>
+        <span style="font-size:8px;font-weight:700;color:#9EA096;letter-spacing:1px;margin-top:4px;"><span leaf="">DOODLE</span></span>
       </section>
     </section>
   </section>
-  <section style="background:#172554;padding:11px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+  <section style="background:#1E1F23;padding:11px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
     <p style="font-size:12px;color:rgba(255,255,255,0.92);margin:0;font-weight:600;"><span leaf="">{{底部摘要}}</span></p>
     <section style="display:flex;gap:6px;flex-wrap:wrap;">
-      <span style="background:#DBEAFE;color:#0F172A;padding:3px 8px;border-radius:4px;font-size:8px;font-weight:700;border:1px solid #94A3B8;"><span leaf="">{{标签1}}</span></span>
-      <span style="background:#DBEAFE;color:#0F172A;padding:3px 8px;border-radius:4px;font-size:8px;font-weight:700;border:1px solid #94A3B8;"><span leaf="">{{标签2}}</span></span>
+      <span style="background:#E5E7E0;color:#23251D;padding:3px 8px;border-radius:4px;font-size:8px;font-weight:700;border:1px solid #BFC1B7;"><span leaf="">{{标签1}}</span></span>
+      <span style="background:#E5E7E0;color:#23251D;padding:3px 8px;border-radius:4px;font-size:8px;font-weight:700;border:1px solid #BFC1B7;"><span leaf="">{{标签2}}</span></span>
     </section>
   </section>
 </section>
@@ -122,13 +122,13 @@
   <section style="font-family:'IBM Plex Sans',-apple-system,sans-serif;">
     <section style="display:flex;align-items:center;gap:14px;">
       <section style="text-align:center;flex-shrink:0;">
-        <p style="margin:0;font-size:24px;font-weight:800;color:#0F172A;line-height:1;letter-spacing:-2px;"><span leaf="">{{编号}}</span></p>
-        <p style="margin:0;font-size:8px;font-weight:700;color:#64748B;letter-spacing:2px;"><span leaf="">PART</span></p>
+        <p style="margin:0;font-size:24px;font-weight:800;color:#23251D;line-height:1;letter-spacing:-2px;"><span leaf="">{{编号}}</span></p>
+        <p style="margin:0;font-size:8px;font-weight:700;color:#9EA096;letter-spacing:2px;"><span leaf="">PART</span></p>
       </section>
-      <span style="width:1px;height:36px;background:#94A3B8;flex-shrink:0;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
+      <span style="width:1px;height:36px;background:#BFC1B7;flex-shrink:0;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
       <section>
-        <p style="margin:0 0 1px;font-size:17px;font-weight:800;color:#0F172A;letter-spacing:0.2px;"><span leaf="">{{标题}}</span></p>
-        <p style="margin:0;font-size:11px;font-weight:600;color:#475569;letter-spacing:1.2px;"><span leaf="">{{副标题}}</span></p>
+        <p style="margin:0 0 1px;font-size:17px;font-weight:800;color:#23251D;letter-spacing:0.2px;"><span leaf="">{{标题}}</span></p>
+        <p style="margin:0;font-size:11px;font-weight:600;color:#65675E;letter-spacing:1.2px;"><span leaf="">{{副标题}}</span></p>
       </section>
     </section>
   </section>
@@ -145,11 +145,11 @@
 
 ```html
 <section style="margin-top:24px;">
-  <section style="background:#EFF6FF;border:1px solid #94A3B8;border-radius:6px;padding:12px 16px;font-family:'IBM Plex Sans',-apple-system,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-    <p style="margin:0;font-size:10px;font-weight:800;letter-spacing:4px;color:#0F172A;"><span leaf="">{{刊头标签}}</span></p>
+  <section style="background:#EEEFE9;border:1px solid #BFC1B7;border-radius:6px;padding:12px 16px;font-family:'IBM Plex Sans',-apple-system,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+    <p style="margin:0;font-size:10px;font-weight:800;letter-spacing:4px;color:#23251D;"><span leaf="">{{刊头标签}}</span></p>
     <section style="display:flex;gap:8px;flex-wrap:wrap;">
-      <span style="font-size:10px;color:#475569;font-weight:700;"><span leaf="">{{版本号}}</span></span>
-      <span style="font-size:10px;color:#64748B;"><span leaf="">{{存档说明}}</span></span>
+      <span style="font-size:10px;color:#65675E;font-weight:700;"><span leaf="">{{版本号}}</span></span>
+      <span style="font-size:10px;color:#9EA096;"><span leaf="">{{存档说明}}</span></span>
     </section>
   </section>
 </section>
@@ -165,7 +165,7 @@
 
 ```html
 <section style="margin-top:24px;">
-  <section style="background:#172554;border:1px solid #0F172A;border-radius:6px;overflow:hidden;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
+  <section style="background:#1E1F23;border:1px solid #23251D;border-radius:6px;overflow:hidden;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
     <section style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
       <p style="margin:0;font-size:10px;font-weight:800;letter-spacing:4px;color:#ffffff;"><span leaf="">{{刊头标签}}</span></p>
       <p style="margin:0;font-size:10px;color:rgba(255,255,255,0.68);"><span leaf="">{{说明文字}}</span></p>
@@ -184,15 +184,15 @@
 
 ```html
 <section style="margin-top:24px;">
-  <section style="background:#F8FBFF;border:1px solid #94A3B8;border-radius:6px;padding:14px 16px;font-family:'IBM Plex Sans',-apple-system,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+  <section style="background:#FDFDF8;border:1px solid #BFC1B7;border-radius:6px;padding:14px 16px;font-family:'IBM Plex Sans',-apple-system,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:10px;">
     <section style="display:flex;align-items:center;gap:10px;">
-      <span style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#172554;color:#fff;font-size:11px;font-weight:800;"><span leaf="">{{期号}}</span></span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#1E1F23;color:#fff;font-size:11px;font-weight:800;"><span leaf="">{{期号}}</span></span>
       <section>
-        <p style="margin:0 0 3px;font-size:11px;font-weight:800;color:#0F172A;letter-spacing:1px;"><span leaf="">{{标题}}</span></p>
-        <p style="margin:0;font-size:11px;color:#475569;"><span leaf="">{{说明}}</span></p>
+        <p style="margin:0 0 3px;font-size:11px;font-weight:800;color:#23251D;letter-spacing:1px;"><span leaf="">{{标题}}</span></p>
+        <p style="margin:0;font-size:11px;color:#65675E;"><span leaf="">{{说明}}</span></p>
       </section>
     </section>
-    <span style="font-size:10px;color:#64748B;"><span leaf="">{{卷标}}</span></span>
+    <span style="font-size:10px;color:#9EA096;"><span leaf="">{{卷标}}</span></span>
   </section>
 </section>
 ```
@@ -209,8 +209,8 @@
 <section style="margin-top:24px;">
   <section style="font-family:'IBM Plex Sans',-apple-system,sans-serif;">
     <section style="display:flex;align-items:center;gap:10px;">
-      <span style="background:#172554;color:#fff;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700;"><span leaf="">{{步骤序号}}</span></span>
-      <span style="font-size:14px;font-weight:600;color:#334155;"><span leaf="">{{步骤标题}}</span></span>
+      <span style="background:#1E1F23;color:#fff;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700;"><span leaf="">{{步骤序号}}</span></span>
+      <span style="font-size:14px;font-weight:600;color:#4D4F46;"><span leaf="">{{步骤标题}}</span></span>
     </section>
   </section>
 </section>
@@ -227,7 +227,7 @@
 ```html
 <section style="margin-top:24px;">
   <section style="font-family:'IBM Plex Sans',-apple-system,sans-serif;">
-    <h3 style="font-size:18px;font-weight:700;color:#0F172A;margin:0;padding:0 2px;display:block;width:fit-content;box-shadow:inset 0 -0.5em 0 rgba(245,78,0,0.18);"><span leaf="">{{标题文字}}</span></h3>
+    <h3 style="font-size:18px;font-weight:700;color:#23251D;margin:0;padding:0 2px;display:block;width:fit-content;box-shadow:inset 0 -0.5em 0 rgba(245,78,0,0.18);"><span leaf="">{{标题文字}}</span></h3>
   </section>
 </section>
 ```
@@ -243,10 +243,10 @@
 ```html
 <section style="margin-top:24px;">
   <section style="font-family:'IBM Plex Sans',-apple-system,sans-serif;">
-    <section style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid #94A3B8;padding-bottom:10px;">
-      <span style="font-size:10px;font-weight:800;letter-spacing:3px;color:#E71438;text-transform:uppercase;"><span leaf="">{{Kicker标签}}</span></span>
-      <span style="font-size:18px;font-weight:800;color:#0F172A;line-height:1.2;"><span leaf="">{{标题}}</span></span>
-      <span style="margin-left:auto;font-size:10px;color:#64748B;font-variant-numeric:tabular-nums;"><span leaf="">{{进度}}</span></span>
+    <section style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid #BFC1B7;padding-bottom:10px;">
+      <span style="font-size:10px;font-weight:800;letter-spacing:3px;color:#ED7B2F;text-transform:uppercase;"><span leaf="">{{Kicker标签}}</span></span>
+      <span style="font-size:18px;font-weight:800;color:#23251D;line-height:1.2;"><span leaf="">{{标题}}</span></span>
+      <span style="margin-left:auto;font-size:10px;color:#9EA096;font-variant-numeric:tabular-nums;"><span leaf="">{{进度}}</span></span>
     </section>
   </section>
 </section>
@@ -263,7 +263,7 @@
 ```html
 <section style="margin-top:24px;">
   <section style="font-family:'IBM Plex Sans',-apple-system,sans-serif;">
-    <p style="margin:0;font-size:15px;line-height:1.9;text-align:justify;color:#334155;">
+    <p style="margin:0;font-size:15px;line-height:1.9;text-align:justify;color:#4D4F46;">
       <span leaf="">{{正文内容}}</span>
     </p>
   </section>
@@ -275,31 +275,31 @@
 **a. 强调加粗** —— 重要术语/产品名
 
 ```html
-<strong style="color:#0F172A;"><span leaf="">{{文字}}</span></strong>
+<strong style="color:#23251D;"><span leaf="">{{文字}}</span></strong>
 ```
 
 **b. 浅底高亮框** —— 关键信息/数据
 
 ```html
-<span style="background:#EFF6FF;padding:1px 5px;border-radius:4px;font-weight:600;color:#0F172A;border:1px solid #94A3B8;"><span leaf="">{{文字}}</span></span>
+<span style="background:#EEEFE9;padding:1px 5px;border-radius:4px;font-weight:600;color:#23251D;border:1px solid #BFC1B7;"><span leaf="">{{文字}}</span></span>
 ```
 
 **c. 橙色下划线** —— 重要短语（正文关键词的默认标记，对应 theme-index 权威下划线值）
 
 ```html
-<span style="border-bottom:2px solid #E71438;font-weight:600;color:#0F172A;"><span leaf="">{{文字}}</span></span>
+<span style="border-bottom:2px solid #ED7B2F;font-weight:600;color:#23251D;"><span leaf="">{{文字}}</span></span>
 ```
 
 **d. 行内代码标签** —— 技术名词/字段名/命令
 
 ```html
-<span style="background:#EFF6FF;color:#0F172A;padding:2px 6px;border-radius:4px;font-family:ui-monospace,Menlo,Monaco,Consolas,monospace;font-size:13px;border:1px solid #CBD5E1;"><span leaf="">{{代码}}</span></span>
+<span style="background:#EEEFE9;color:#23251D;padding:2px 6px;border-radius:4px;font-family:ui-monospace,Menlo,Monaco,Consolas,monospace;font-size:13px;border:1px solid #B6B7AF;"><span leaf="">{{代码}}</span></span>
 ```
 
 **e. 删除线旧词** —— 与"新旧对照段落"（组件 12）配套，单独用时表示"已废弃/被替代的说法"
 
 ```html
-<span style="color:#64748B;text-decoration:line-through;"><span leaf="">{{旧文字}}</span></span>
+<span style="color:#9EA096;text-decoration:line-through;"><span leaf="">{{旧文字}}</span></span>
 ```
 
 ---
@@ -313,8 +313,8 @@
 ```html
 <section style="margin-top:24px;">
   <section style="font-family:'IBM Plex Sans',-apple-system,sans-serif;">
-    <p style="margin:0;font-size:15px;color:#334155;line-height:1.9;">
-      <span leaf="">{{正文前半}}&nbsp;</span><span style="background:#EFF6FF;color:#0F172A;padding:2px 6px;border-radius:4px;font-family:ui-monospace,Menlo,Monaco,Consolas,monospace;font-size:13px;border:1px solid #CBD5E1;"><span leaf="">{{代码}}</span></span><span leaf="">&nbsp;{{正文后半}}</span>
+    <p style="margin:0;font-size:15px;color:#4D4F46;line-height:1.9;">
+      <span leaf="">{{正文前半}}&nbsp;</span><span style="background:#EEEFE9;color:#23251D;padding:2px 6px;border-radius:4px;font-family:ui-monospace,Menlo,Monaco,Consolas,monospace;font-size:13px;border:1px solid #B6B7AF;"><span leaf="">{{代码}}</span></span><span leaf="">&nbsp;{{正文后半}}</span>
     </p>
   </section>
 </section>
@@ -331,10 +331,10 @@
 ```html
 <section style="margin-top:24px;">
   <section style="font-family:'IBM Plex Sans',-apple-system,sans-serif;">
-    <p style="margin:0;font-size:15px;line-height:1.9;text-align:justify;color:#334155;">
-      <span style="font-size:15px;color:#64748B;letter-spacing:0.3px;text-decoration:line-through;"><span leaf="">{{旧表述}}</span></span>
-      <span style="margin-left:6px;font-weight:700;color:#0F172A;"><span leaf="">{{新表述}}</span></span>
-      <span style="margin-left:6px;background:#DBEAFE;padding:1px 5px;border-radius:4px;font-weight:600;color:#0F172A;border:1px solid #94A3B8;"><span leaf="">{{差异点}}</span></span>
+    <p style="margin:0;font-size:15px;line-height:1.9;text-align:justify;color:#4D4F46;">
+      <span style="font-size:15px;color:#9EA096;letter-spacing:0.3px;text-decoration:line-through;"><span leaf="">{{旧表述}}</span></span>
+      <span style="margin-left:6px;font-weight:700;color:#23251D;"><span leaf="">{{新表述}}</span></span>
+      <span style="margin-left:6px;background:#E5E7E0;padding:1px 5px;border-radius:4px;font-weight:600;color:#23251D;border:1px solid #BFC1B7;"><span leaf="">{{差异点}}</span></span>
     </p>
   </section>
 </section>
@@ -352,7 +352,7 @@
 <section style="margin-top:24px;">
   <section style="font-family:'IBM Plex Sans',-apple-system,sans-serif;">
     <ul style="margin:0;padding-left:22px;line-height:1.8;list-style-position:outside;">
-      <li style="margin-bottom:8px;font-size:15px;color:#334155;list-style-type:disc;">
+      <li style="margin-bottom:8px;font-size:15px;color:#4D4F46;list-style-type:disc;">
         <section><span leaf="">{{列表项}}</span></section>
       </li>
     </ul>
@@ -370,13 +370,13 @@
 
 ```html
 <section style="margin-top:24px;">
-  <section style="background:#F8FBFF;border:1px solid #94A3B8;border-radius:6px;overflow:hidden;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
-    <section style="padding:10px 16px;background:#172554;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+  <section style="background:#FDFDF8;border:1px solid #BFC1B7;border-radius:6px;overflow:hidden;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
+    <section style="padding:10px 16px;background:#1E1F23;display:flex;align-items:center;justify-content:space-between;gap:10px;">
       <p style="margin:0;font-size:10px;font-weight:800;letter-spacing:2px;color:#ffffff;"><span leaf="">{{批注标签}}</span></p>
       <span style="font-size:10px;color:rgba(255,255,255,0.65);"><span leaf="">{{批注小字}}</span></span>
     </section>
-    <section style="padding:16px 18px 18px;background:#EFF6FF;">
-      <p style="margin:0;font-size:15px;line-height:1.9;color:#334155;text-align:justify;"><span leaf="">{{编者按正文}}</span></p>
+    <section style="padding:16px 18px 18px;background:#EEEFE9;">
+      <p style="margin:0;font-size:15px;line-height:1.9;color:#4D4F46;text-align:justify;"><span leaf="">{{编者按正文}}</span></p>
     </section>
   </section>
 </section>
@@ -393,9 +393,9 @@
 ```html
 <section style="margin-top:24px;">
   <section style="font-family:'IBM Plex Sans',-apple-system,sans-serif;">
-    <section style="background:#F8FBFF;border-radius:6px;padding:16px 18px;border:1px solid #94A3B8;">
-      <p style="font-size:15px;color:#334155;margin:0;line-height:1.8;text-align:justify;">
-        <strong style="color:#0F172A;border-bottom:3px solid #E71438;"><span leaf="">{{重点观点}}</span></strong><span leaf="">&nbsp;{{补充说明}}</span>
+    <section style="background:#FDFDF8;border-radius:6px;padding:16px 18px;border:1px solid #BFC1B7;">
+      <p style="font-size:15px;color:#4D4F46;margin:0;line-height:1.8;text-align:justify;">
+        <strong style="color:#23251D;border-bottom:3px solid #ED7B2F;"><span leaf="">{{重点观点}}</span></strong><span leaf="">&nbsp;{{补充说明}}</span>
       </p>
     </section>
   </section>
@@ -410,7 +410,7 @@
 
 ```html
 <section style="margin-top:24px;">
-  <hr style="border:none;height:2px;background:#94A3B8;margin:0;">
+  <hr style="border:none;height:2px;background:#BFC1B7;margin:0;">
 </section>
 ```
 
@@ -423,9 +423,9 @@
 ```html
 <section style="margin-top:24px;">
   <section style="display:flex;align-items:center;justify-content:center;gap:10px;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
-    <span style="width:8px;height:8px;border-radius:50%;background:#334155;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
-    <span style="width:8px;height:8px;border-radius:50%;background:#94A3B8;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
-    <span style="width:8px;height:8px;border-radius:50%;background:#E71438;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
+    <span style="width:8px;height:8px;border-radius:50%;background:#4D4F46;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
+    <span style="width:8px;height:8px;border-radius:50%;background:#BFC1B7;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
+    <span style="width:8px;height:8px;border-radius:50%;background:#ED7B2F;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
   </section>
 </section>
 ```
@@ -441,7 +441,7 @@
 ```html
 <section style="margin-top:24px;">
   <section style="padding:0 10px;margin:0 -10px;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
-    <section style="background:#F8FBFF;border-radius:6px;padding:6px;border:1px solid #94A3B8;">
+    <section style="background:#FDFDF8;border-radius:6px;padding:6px;border:1px solid #BFC1B7;">
       <figure style="margin:0;border-radius:4px;overflow:hidden;">
         <span leaf=""><img src="{{图片URL}}" alt="通栏图片" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
       </figure>
@@ -461,10 +461,10 @@
 ```html
 <section style="margin-top:24px;">
   <figure style="font-family:'IBM Plex Sans',-apple-system,sans-serif;margin:0;">
-    <section style="border-radius:6px;overflow:hidden;border:1px solid #94A3B8;display:block;">
+    <section style="border-radius:6px;overflow:hidden;border:1px solid #BFC1B7;display:block;">
       <span leaf=""><img src="{{图片URL}}" alt="图片" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
     </section>
-    <figcaption style="font-size:13px;line-height:1.7;color:#475569;text-align:center;margin-top:10px;"><span leaf="">{{图片说明}}</span></figcaption>
+    <figcaption style="font-size:13px;line-height:1.7;color:#65675E;text-align:center;margin-top:10px;"><span leaf="">{{图片说明}}</span></figcaption>
   </figure>
 </section>
 ```
@@ -481,10 +481,10 @@
 
 ```html
 <section style="margin-top:24px;">
-  <section style="padding:18px;border-radius:6px;background:#F8FBFF;border:1px solid #94A3B8;text-align:center;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
-    <p style="margin:0 0 12px;font-size:12px;color:#475569;font-weight:700;letter-spacing:1px;"><span leaf="">{{图表标签}}</span></p>
-    <section style="min-height:140px;border-radius:6px;background:#EFF6FF;display:flex;align-items:center;justify-content:center;border:1px dashed #94A3B8;">
-      <span style="font-size:14px;color:#334155;"><span leaf="">{{占位说明}}</span></span>
+  <section style="padding:18px;border-radius:6px;background:#FDFDF8;border:1px solid #BFC1B7;text-align:center;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
+    <p style="margin:0 0 12px;font-size:12px;color:#65675E;font-weight:700;letter-spacing:1px;"><span leaf="">{{图表标签}}</span></p>
+    <section style="min-height:140px;border-radius:6px;background:#EEEFE9;display:flex;align-items:center;justify-content:center;border:1px dashed #BFC1B7;">
+      <span style="font-size:14px;color:#4D4F46;"><span leaf="">{{占位说明}}</span></span>
     </section>
   </section>
 </section>
@@ -500,16 +500,16 @@
 
 ```html
 <section style="margin-top:24px;">
-  <section style="background:#EFF6FF;padding:16px;border-radius:6px;border:1px solid #94A3B8;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
+  <section style="background:#EEEFE9;padding:16px;border-radius:6px;border:1px solid #BFC1B7;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
     <section style="display:flex;align-items:stretch;justify-content:center;gap:8px;">
-      <section style="flex:1;text-align:center;padding:10px 8px;background:#172554;border-radius:6px;border:1px solid #0F172A;">
+      <section style="flex:1;text-align:center;padding:10px 8px;background:#1E1F23;border-radius:6px;border:1px solid #23251D;">
         <p style="font-size:13px;font-weight:800;color:#fff;margin:0 0 3px;"><span leaf="">{{左侧标题}}</span></p>
         <p style="font-size:10px;color:rgba(255,255,255,0.75);margin:0;line-height:1.5;"><span leaf="">{{左侧说明}}</span></p>
       </section>
-      <section style="display:flex;align-items:center;color:#94A3B8;font-size:14px;padding:0 4px;"><span leaf="">vs</span></section>
-      <section style="flex:1;text-align:center;padding:10px 8px;background:#F8FBFF;border:1px solid #94A3B8;border-radius:6px;">
-        <p style="font-size:13px;font-weight:800;color:#0F172A;margin:0 0 3px;"><span leaf="">{{右侧标题}}</span></p>
-        <p style="font-size:10px;color:#475569;margin:0;line-height:1.5;"><span leaf="">{{右侧说明}}</span></p>
+      <section style="display:flex;align-items:center;color:#BFC1B7;font-size:14px;padding:0 4px;"><span leaf="">vs</span></section>
+      <section style="flex:1;text-align:center;padding:10px 8px;background:#FDFDF8;border:1px solid #BFC1B7;border-radius:6px;">
+        <p style="font-size:13px;font-weight:800;color:#23251D;margin:0 0 3px;"><span leaf="">{{右侧标题}}</span></p>
+        <p style="font-size:10px;color:#65675E;margin:0;line-height:1.5;"><span leaf="">{{右侧说明}}</span></p>
       </section>
     </section>
   </section>
@@ -526,27 +526,27 @@
 
 ```html
 <section style="margin-top:24px;">
-  <section style="border-radius:6px;overflow:hidden;border:1px solid #94A3B8;background:#F8FBFF;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
-    <section style="display:flex;background:#EFF6FF;border-bottom:1px solid #94A3B8;">
-      <section style="width:35%;padding:10px 12px;font-size:12px;font-weight:800;color:#0F172A;"><span leaf="">{{维度列名}}</span></section>
-      <section style="width:32.5%;padding:10px 12px;font-size:12px;font-weight:800;color:#0F172A;border-left:1px solid #94A3B8;"><span leaf="">{{方案A名}}</span></section>
-      <section style="width:32.5%;padding:10px 12px;font-size:12px;font-weight:800;color:#0F172A;border-left:1px solid #94A3B8;"><span leaf="">{{方案B名}}</span></section>
+  <section style="border-radius:6px;overflow:hidden;border:1px solid #BFC1B7;background:#FDFDF8;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
+    <section style="display:flex;background:#EEEFE9;border-bottom:1px solid #BFC1B7;">
+      <section style="width:35%;padding:10px 12px;font-size:12px;font-weight:800;color:#23251D;"><span leaf="">{{维度列名}}</span></section>
+      <section style="width:32.5%;padding:10px 12px;font-size:12px;font-weight:800;color:#23251D;border-left:1px solid #BFC1B7;"><span leaf="">{{方案A名}}</span></section>
+      <section style="width:32.5%;padding:10px 12px;font-size:12px;font-weight:800;color:#23251D;border-left:1px solid #BFC1B7;"><span leaf="">{{方案B名}}</span></section>
     </section>
-    <section style="display:flex;border-bottom:1px solid #94A3B8;">
-      <section style="width:35%;padding:10px 12px;font-size:13px;color:#334155;"><span leaf="">{{行标题}}</span></section>
-      <section style="width:32.5%;padding:10px 12px;font-size:13px;color:#0F172A;border-left:1px solid #94A3B8;"><span leaf="">{{A值}}</span></section>
-      <section style="width:32.5%;padding:10px 12px;font-size:13px;color:#0F172A;border-left:1px solid #94A3B8;"><span leaf="">{{B值}}</span></section>
+    <section style="display:flex;border-bottom:1px solid #BFC1B7;">
+      <section style="width:35%;padding:10px 12px;font-size:13px;color:#4D4F46;"><span leaf="">{{行标题}}</span></section>
+      <section style="width:32.5%;padding:10px 12px;font-size:13px;color:#23251D;border-left:1px solid #BFC1B7;"><span leaf="">{{A值}}</span></section>
+      <section style="width:32.5%;padding:10px 12px;font-size:13px;color:#23251D;border-left:1px solid #BFC1B7;"><span leaf="">{{B值}}</span></section>
     </section>
     <section style="display:flex;">
-      <section style="width:35%;padding:10px 12px;font-size:13px;color:#334155;"><span leaf="">{{行标题}}</span></section>
-      <section style="width:32.5%;padding:10px 12px;font-size:13px;color:#0F172A;border-left:1px solid #94A3B8;"><span leaf="">{{A值}}</span></section>
-      <section style="width:32.5%;padding:10px 12px;font-size:13px;color:#0F172A;border-left:1px solid #94A3B8;"><span leaf="">{{B值}}</span></section>
+      <section style="width:35%;padding:10px 12px;font-size:13px;color:#4D4F46;"><span leaf="">{{行标题}}</span></section>
+      <section style="width:32.5%;padding:10px 12px;font-size:13px;color:#23251D;border-left:1px solid #BFC1B7;"><span leaf="">{{A值}}</span></section>
+      <section style="width:32.5%;padding:10px 12px;font-size:13px;color:#23251D;border-left:1px solid #BFC1B7;"><span leaf="">{{B值}}</span></section>
     </section>
   </section>
 </section>
 ```
 
-（最后一行不带 `border-bottom`；行数不止 2 行时，中间行都带 `border-bottom:1px solid #94A3B8`，只有最后一行不带。）
+（最后一行不带 `border-bottom`；行数不止 2 行时，中间行都带 `border-bottom:1px solid #BFC1B7`，只有最后一行不带。）
 
 ---
 
@@ -558,32 +558,32 @@
 
 ```html
 <section style="margin-top:24px;">
-  <section style="background:#EFF6FF;border-radius:6px;padding:22px 18px;border:1px solid #94A3B8;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
-    <p style="font-size:10px;color:#475569;margin:0 0 4px;text-transform:uppercase;letter-spacing:2px;font-weight:600;"><span leaf="">{{FLOW标签}}</span></p>
-    <p style="font-size:13px;color:#0F172A;font-weight:600;margin:0 0 8px;"><span leaf="">{{流程说明}}</span></p>
+  <section style="background:#EEEFE9;border-radius:6px;padding:22px 18px;border:1px solid #BFC1B7;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
+    <p style="font-size:10px;color:#65675E;margin:0 0 4px;text-transform:uppercase;letter-spacing:2px;font-weight:600;"><span leaf="">{{FLOW标签}}</span></p>
+    <p style="font-size:13px;color:#23251D;font-weight:600;margin:0 0 8px;"><span leaf="">{{流程说明}}</span></p>
     <svg viewBox="0 0 400 82" style="width:100%;height:auto;" role="img" aria-label="流程示意">
-      <rect x="2" y="14" width="58" height="48" rx="4" fill="#F8FBFF" stroke="#334155" stroke-width="1.5"></rect>
-      <text x="31" y="34" font-size="9" fill="#0F172A" text-anchor="middle" font-weight="700" font-family="IBM Plex Sans,sans-serif"><tspan leaf="">节点一</tspan></text>
-      <text x="31" y="48" font-size="8" fill="#475569" text-anchor="middle"><tspan leaf="">说明</tspan></text>
-      <line x1="66" y1="38" x2="82" y2="38" stroke="#334155" stroke-width="1.5"></line>
-      <polygon points="82,34 90,38 82,42" fill="#334155"></polygon>
-      <rect x="96" y="6" width="210" height="64" rx="6" fill="#F8FBFF" stroke="#94A3B8" stroke-width="1"></rect>
-      <text x="201" y="18" font-size="7" fill="#64748B" text-anchor="middle" font-weight="600" letter-spacing="1"><tspan leaf="">处理层</tspan></text>
-      <rect x="104" y="26" width="42" height="36" rx="4" fill="#DBEAFE" stroke="#94A3B8"></rect>
-      <text x="125" y="48" font-size="8" fill="#0F172A" text-anchor="middle" font-weight="600"><tspan leaf="">节点二</tspan></text>
-      <rect x="152" y="26" width="42" height="36" rx="4" fill="#DBEAFE" stroke="#94A3B8"></rect>
-      <text x="173" y="48" font-size="8" fill="#0F172A" text-anchor="middle" font-weight="600"><tspan leaf="">节点三</tspan></text>
-      <rect x="200" y="26" width="42" height="36" rx="4" fill="#DBEAFE" stroke="#94A3B8"></rect>
-      <text x="221" y="48" font-size="8" fill="#0F172A" text-anchor="middle" font-weight="600"><tspan leaf="">节点四</tspan></text>
-      <rect x="248" y="26" width="50" height="36" rx="4" fill="#FECACA" stroke="#B91C1C"></rect>
-      <text x="273" y="48" font-size="8" fill="#0F172A" text-anchor="middle" font-weight="600"><tspan leaf="">输出</tspan></text>
-      <line x1="312" y1="38" x2="328" y2="38" stroke="#334155" stroke-width="1.5"></line>
-      <polygon points="328,34 336,38 328,42" fill="#334155"></polygon>
-      <rect x="340" y="12" width="56" height="52" rx="4" fill="#172554"></rect>
+      <rect x="2" y="14" width="58" height="48" rx="4" fill="#FDFDF8" stroke="#4D4F46" stroke-width="1.5"></rect>
+      <text x="31" y="34" font-size="9" fill="#23251D" text-anchor="middle" font-weight="700" font-family="IBM Plex Sans,sans-serif"><tspan leaf="">节点一</tspan></text>
+      <text x="31" y="48" font-size="8" fill="#65675E" text-anchor="middle"><tspan leaf="">说明</tspan></text>
+      <line x1="66" y1="38" x2="82" y2="38" stroke="#4D4F46" stroke-width="1.5"></line>
+      <polygon points="82,34 90,38 82,42" fill="#4D4F46"></polygon>
+      <rect x="96" y="6" width="210" height="64" rx="6" fill="#FDFDF8" stroke="#BFC1B7" stroke-width="1"></rect>
+      <text x="201" y="18" font-size="7" fill="#9EA096" text-anchor="middle" font-weight="600" letter-spacing="1"><tspan leaf="">处理层</tspan></text>
+      <rect x="104" y="26" width="42" height="36" rx="4" fill="#E5E7E0" stroke="#BFC1B7"></rect>
+      <text x="125" y="48" font-size="8" fill="#23251D" text-anchor="middle" font-weight="600"><tspan leaf="">节点二</tspan></text>
+      <rect x="152" y="26" width="42" height="36" rx="4" fill="#E5E7E0" stroke="#BFC1B7"></rect>
+      <text x="173" y="48" font-size="8" fill="#23251D" text-anchor="middle" font-weight="600"><tspan leaf="">节点三</tspan></text>
+      <rect x="200" y="26" width="42" height="36" rx="4" fill="#E5E7E0" stroke="#BFC1B7"></rect>
+      <text x="221" y="48" font-size="8" fill="#23251D" text-anchor="middle" font-weight="600"><tspan leaf="">节点四</tspan></text>
+      <rect x="248" y="26" width="50" height="36" rx="4" fill="#D4C9B8" stroke="#B17816"></rect>
+      <text x="273" y="48" font-size="8" fill="#23251D" text-anchor="middle" font-weight="600"><tspan leaf="">输出</tspan></text>
+      <line x1="312" y1="38" x2="328" y2="38" stroke="#4D4F46" stroke-width="1.5"></line>
+      <polygon points="328,34 336,38 328,42" fill="#4D4F46"></polygon>
+      <rect x="340" y="12" width="56" height="52" rx="4" fill="#1E1F23"></rect>
       <text x="368" y="36" font-size="8" fill="#fff" text-anchor="middle" font-weight="700"><tspan leaf="">结果</tspan></text>
-      <text x="368" y="50" font-size="8" fill="#E71438" text-anchor="middle" font-weight="700"><tspan leaf="">live</tspan></text>
+      <text x="368" y="50" font-size="8" fill="#ED7B2F" text-anchor="middle" font-weight="700"><tspan leaf="">live</tspan></text>
     </svg>
-    <p style="font-size:11px;color:#475569;margin:14px 0 0;border-top:1px solid #94A3B8;padding-top:12px;line-height:1.5;"><span leaf="">{{图示脚注}}</span></p>
+    <p style="font-size:11px;color:#65675E;margin:14px 0 0;border-top:1px solid #BFC1B7;padding-top:12px;line-height:1.5;"><span leaf="">{{图示脚注}}</span></p>
   </section>
 </section>
 ```
@@ -594,18 +594,18 @@
 
 **用途**：标题+说明两层结构的并列条目（比组件 13 无序列表信息量更大），胶囊标题 + 圆点色标 + 说明段落，可重复 N 次。
 
-**可替换字段**：`{{条目标题}}` `{{条目说明}}`；圆点颜色可在 `#E71438`（强调）/`#334155`（常规）间轮换区分条目类型
+**可替换字段**：`{{条目标题}}` `{{条目说明}}`；圆点颜色可在 `#ED7B2F`（强调）/`#4D4F46`（常规）间轮换区分条目类型
 
 ```html
 <section style="margin-top:24px;">
   <section style="font-family:'IBM Plex Sans',-apple-system,sans-serif;">
     <section style="margin-bottom:14px;">
       <p style="margin:0 0 6px;">
-        <span style="display:inline-block;font-size:13px;font-weight:700;color:#0F172A;background:#DBEAFE;padding:3px 10px;border-radius:999px;border:1px solid #94A3B8;">
-          <span style="display:inline-block;width:6px;height:6px;background:#E71438;border-radius:50%;margin-right:5px;vertical-align:middle;overflow:hidden;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span><span leaf="">&nbsp;{{条目标题}}&nbsp;</span>
+        <span style="display:inline-block;font-size:13px;font-weight:700;color:#23251D;background:#E5E7E0;padding:3px 10px;border-radius:999px;border:1px solid #BFC1B7;">
+          <span style="display:inline-block;width:6px;height:6px;background:#ED7B2F;border-radius:50%;margin-right:5px;vertical-align:middle;overflow:hidden;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span><span leaf="">&nbsp;{{条目标题}}&nbsp;</span>
         </span>
       </p>
-      <p style="font-size:13px;color:#334155;margin:0;line-height:1.7;text-align:justify;"><span leaf="">{{条目说明}}</span></p>
+      <p style="font-size:13px;color:#4D4F46;margin:0;line-height:1.7;text-align:justify;"><span leaf="">{{条目说明}}</span></p>
     </section>
   </section>
 </section>
@@ -621,13 +621,13 @@
 
 ```html
 <section style="margin-top:24px;">
-  <section style="background:#F8FBFF;border:1px solid #94A3B8;padding:18px;box-sizing:border-box;border-radius:6px;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
-    <p style="margin:0 0 12px;font-size:10px;line-height:1.6;color:#64748B;letter-spacing:3px;font-weight:800;"><span leaf="">{{FAQ标签}}</span></p>
-    <section style="padding:10px 0;border-top:1px solid #94A3B8;">
-      <p style="margin:0;font-size:15px;line-height:1.8;color:#0F172A;font-weight:800;"><span leaf="">01 / {{问题}}</span></p>
+  <section style="background:#FDFDF8;border:1px solid #BFC1B7;padding:18px;box-sizing:border-box;border-radius:6px;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
+    <p style="margin:0 0 12px;font-size:10px;line-height:1.6;color:#9EA096;letter-spacing:3px;font-weight:800;"><span leaf="">{{FAQ标签}}</span></p>
+    <section style="padding:10px 0;border-top:1px solid #BFC1B7;">
+      <p style="margin:0;font-size:15px;line-height:1.8;color:#23251D;font-weight:800;"><span leaf="">01 / {{问题}}</span></p>
     </section>
-    <section style="padding:10px 0;border-top:1px solid #94A3B8;border-bottom:1px solid #94A3B8;">
-      <p style="margin:0;font-size:15px;line-height:1.8;color:#0F172A;font-weight:800;"><span leaf="">02 / {{问题}}</span></p>
+    <section style="padding:10px 0;border-top:1px solid #BFC1B7;border-bottom:1px solid #BFC1B7;">
+      <p style="margin:0;font-size:15px;line-height:1.8;color:#23251D;font-weight:800;"><span leaf="">02 / {{问题}}</span></p>
     </section>
   </section>
 </section>
@@ -648,20 +648,20 @@
   <section style="font-family:'IBM Plex Sans',-apple-system,sans-serif;">
     <section style="display:flex;">
       <section style="display:flex;flex-direction:column;align-items:center;margin-right:16px;flex-shrink:0;">
-        <section style="width:14px;height:14px;border-radius:50%;border:3px solid #172554;background:#F8FBFF;margin-top:4px;"><span leaf=""><br></span></section>
-        <section style="width:2px;background:#94A3B8;flex:1;margin-top:4px;min-height:48px;"><span leaf=""><br></span></section>
+        <section style="width:14px;height:14px;border-radius:50%;border:3px solid #1E1F23;background:#FDFDF8;margin-top:4px;"><span leaf=""><br></span></section>
+        <section style="width:2px;background:#BFC1B7;flex:1;margin-top:4px;min-height:48px;"><span leaf=""><br></span></section>
       </section>
       <section style="flex:1;padding-bottom:12px;">
         <section style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-          <span style="display:inline-block;background:#172554;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;"><span leaf="">CASE</span></span>
-          <h4 style="font-size:15px;font-weight:800;color:#0F172A;margin:0;"><span leaf="">{{案例标题}}</span></h4>
+          <span style="display:inline-block;background:#1E1F23;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;"><span leaf="">CASE</span></span>
+          <h4 style="font-size:15px;font-weight:800;color:#23251D;margin:0;"><span leaf="">{{案例标题}}</span></h4>
         </section>
-        <p style="font-size:11px;font-weight:600;color:#475569;letter-spacing:1px;margin:0 0 12px;"><span leaf="">{{行业规模}}</span></p>
-        <p style="font-size:15px;margin:0 0 14px;color:#334155;line-height:1.7;text-align:justify;"><span leaf="">{{案例描述}}</span></p>
+        <p style="font-size:11px;font-weight:600;color:#65675E;letter-spacing:1px;margin:0 0 12px;"><span leaf="">{{行业规模}}</span></p>
+        <p style="font-size:15px;margin:0 0 14px;color:#4D4F46;line-height:1.7;text-align:justify;"><span leaf="">{{案例描述}}</span></p>
         <section style="text-align:center;margin-bottom:4px;">
-          <span leaf=""><img src="{{图片URL}}" alt="案例配图" style="max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid #94A3B8;"></span>
+          <span leaf=""><img src="{{图片URL}}" alt="案例配图" style="max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid #BFC1B7;"></span>
         </section>
-        <p style="font-size:15px;margin:12px 0 0;color:#334155;line-height:1.7;text-align:justify;"><strong style="color:#0F172A;"><span leaf="">{{结果总结}}</span></strong></p>
+        <p style="font-size:15px;margin:12px 0 0;color:#4D4F46;line-height:1.7;text-align:justify;"><strong style="color:#23251D;"><span leaf="">{{结果总结}}</span></strong></p>
       </section>
     </section>
   </section>
@@ -680,15 +680,15 @@
 
 ```html
 <section style="margin-top:24px;">
-  <section style="padding:18px;border-radius:6px;background:#F8FBFF;border:1px solid #94A3B8;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
+  <section style="padding:18px;border-radius:6px;background:#FDFDF8;border:1px solid #BFC1B7;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
     <section style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
-      <p style="margin:0;font-size:12px;color:#475569;font-weight:700;letter-spacing:1px;"><span leaf="">{{标签}}</span></p>
-      <span style="font-size:11px;color:#64748B;"><span leaf="">{{分组说明}}</span></span>
+      <p style="margin:0;font-size:12px;color:#65675E;font-weight:700;letter-spacing:1px;"><span leaf="">{{标签}}</span></p>
+      <span style="font-size:11px;color:#9EA096;"><span leaf="">{{分组说明}}</span></span>
     </section>
     <section style="display:flex;flex-wrap:wrap;gap:10px;">
-      <section style="width:31%;height:46px;border-radius:6px;background:#EFF6FF;border:1px solid #94A3B8;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#64748B;"><span leaf="">{{LOGO占位}}</span></section>
-      <section style="width:31%;height:46px;border-radius:6px;background:#EFF6FF;border:1px solid #94A3B8;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#64748B;"><span leaf="">{{LOGO占位}}</span></section>
-      <section style="width:31%;height:46px;border-radius:6px;background:#EFF6FF;border:1px solid #94A3B8;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#64748B;"><span leaf="">{{LOGO占位}}</span></section>
+      <section style="width:31%;height:46px;border-radius:6px;background:#EEEFE9;border:1px solid #BFC1B7;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#9EA096;"><span leaf="">{{LOGO占位}}</span></section>
+      <section style="width:31%;height:46px;border-radius:6px;background:#EEEFE9;border:1px solid #BFC1B7;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#9EA096;"><span leaf="">{{LOGO占位}}</span></section>
+      <section style="width:31%;height:46px;border-radius:6px;background:#EEEFE9;border:1px solid #BFC1B7;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#9EA096;"><span leaf="">{{LOGO占位}}</span></section>
     </section>
   </section>
 </section>
@@ -706,29 +706,29 @@
 
 ```html
 <section style="margin-top:24px;">
-  <section style="background:#F8FBFF;border:1px solid #94A3B8;border-radius:6px;padding:22px 16px;text-align:center;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
-    <p style="font-size:13px;font-weight:700;color:#0F172A;line-height:1.6;margin:0 0 14px;"><span leaf="">{{文末互动引导}}</span></p>
+  <section style="background:#FDFDF8;border:1px solid #BFC1B7;border-radius:6px;padding:22px 16px;text-align:center;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
+    <p style="font-size:13px;font-weight:700;color:#23251D;line-height:1.6;margin:0 0 14px;"><span leaf="">{{文末互动引导}}</span></p>
     <section style="display:flex;justify-content:center;gap:18px;margin-bottom:14px;flex-wrap:wrap;">
-      <section style="text-align:center;color:#334155;">
-        <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#EFF6FF;border-radius:6px;border:1px solid #94A3B8;">
+      <section style="text-align:center;color:#4D4F46;">
+        <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#EEEFE9;border-radius:6px;border:1px solid #BFC1B7;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
         </section>
         <span style="font-size:11px;font-weight:600;"><span leaf="">赞</span></span>
       </section>
-      <section style="text-align:center;color:#334155;">
-        <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#EFF6FF;border-radius:6px;border:1px solid #94A3B8;">
+      <section style="text-align:center;color:#4D4F46;">
+        <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#EEEFE9;border-radius:6px;border:1px solid #BFC1B7;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path></svg>
         </section>
         <span style="font-size:11px;font-weight:600;"><span leaf="">在看</span></span>
       </section>
-      <section style="text-align:center;color:#0F172A;">
-        <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#FECACA;border-radius:6px;border:1px solid #B91C1C;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.8" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+      <section style="text-align:center;color:#23251D;">
+        <section style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;background:#D4C9B8;border-radius:6px;border:1px solid #B17816;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23251D" stroke-width="1.8" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
         </section>
         <span style="font-size:11px;font-weight:700;"><span leaf="">收藏</span></span>
       </section>
     </section>
-    <p style="line-height:1.6;font-size:10px;color:#64748B;letter-spacing:2px;margin:0;font-weight:500;"><span leaf="">THANKS FOR READING</span></p>
+    <p style="line-height:1.6;font-size:10px;color:#9EA096;letter-spacing:2px;margin:0;font-weight:500;"><span leaf="">THANKS FOR READING</span></p>
   </section>
 </section>
 ```
@@ -743,13 +743,13 @@
 
 ```html
 <section style="margin-top:24px;">
-  <section style="padding:18px;border-radius:6px;background:#F8FBFF;border:1px solid #94A3B8;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
-    <p style="margin:0 0 12px;font-size:11px;font-weight:800;letter-spacing:2px;color:#475569;"><span leaf="">{{标签}}</span></p>
+  <section style="padding:18px;border-radius:6px;background:#FDFDF8;border:1px solid #BFC1B7;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
+    <p style="margin:0 0 12px;font-size:11px;font-weight:800;letter-spacing:2px;color:#65675E;"><span leaf="">{{标签}}</span></p>
     <section style="display:flex;flex-wrap:wrap;gap:8px;">
-      <span style="display:inline-block;padding:6px 10px;border-radius:999px;background:#DBEAFE;border:1px solid #94A3B8;font-size:12px;font-weight:700;color:#0F172A;"><span leaf="">{{阶段名·默认}}</span></span>
-      <span style="display:inline-block;padding:6px 10px;border-radius:999px;background:#EFF6FF;border:1px solid #94A3B8;font-size:12px;font-weight:700;color:#0F172A;"><span leaf="">{{阶段名·默认}}</span></span>
-      <span style="display:inline-block;padding:6px 10px;border-radius:999px;background:#FECACA;border:1px solid #B91C1C;font-size:12px;font-weight:700;color:#0F172A;"><span leaf="">{{阶段名·进行中}}</span></span>
-      <span style="display:inline-block;padding:6px 10px;border-radius:999px;background:#172554;border:1px solid #0F172A;font-size:12px;font-weight:700;color:#ffffff;"><span leaf="">{{阶段名·终态}}</span></span>
+      <span style="display:inline-block;padding:6px 10px;border-radius:999px;background:#E5E7E0;border:1px solid #BFC1B7;font-size:12px;font-weight:700;color:#23251D;"><span leaf="">{{阶段名·默认}}</span></span>
+      <span style="display:inline-block;padding:6px 10px;border-radius:999px;background:#EEEFE9;border:1px solid #BFC1B7;font-size:12px;font-weight:700;color:#23251D;"><span leaf="">{{阶段名·默认}}</span></span>
+      <span style="display:inline-block;padding:6px 10px;border-radius:999px;background:#D4C9B8;border:1px solid #B17816;font-size:12px;font-weight:700;color:#23251D;"><span leaf="">{{阶段名·进行中}}</span></span>
+      <span style="display:inline-block;padding:6px 10px;border-radius:999px;background:#1E1F23;border:1px solid #23251D;font-size:12px;font-weight:700;color:#ffffff;"><span leaf="">{{阶段名·终态}}</span></span>
     </section>
   </section>
 </section>
@@ -765,13 +765,13 @@
 
 ```html
 <section style="margin-top:24px;">
-  <section style="border-radius:6px;overflow:hidden;border:1px solid #0F172A;background:#172554;font-family:'IBM Plex Sans',-apple-system,sans-serif;display:flex;align-items:stretch;">
+  <section style="border-radius:6px;overflow:hidden;border:1px solid #23251D;background:#1E1F23;font-family:'IBM Plex Sans',-apple-system,sans-serif;display:flex;align-items:stretch;">
     <section style="flex:1;padding:18px 18px 20px;border-right:1px solid rgba(255,255,255,0.08);">
       <p style="margin:0 0 8px;font-size:11px;letter-spacing:2px;color:rgba(255,255,255,0.55);font-weight:700;"><span leaf="">{{SUMMARY标签}}</span></p>
       <p style="margin:0;font-size:15px;line-height:1.9;color:rgba(255,255,255,0.92);"><span leaf="">{{左侧结论}}</span></p>
     </section>
-    <section style="width:34%;min-width:120px;padding:18px;background:#0F172A;display:flex;flex-direction:column;justify-content:center;gap:10px;">
-      <span style="display:inline-block;padding:4px 8px;background:#EFF6FF;color:#0F172A;border-radius:4px;font-size:10px;font-weight:800;align-self:flex-start;"><span leaf="">{{NEXT标签}}</span></span>
+    <section style="width:34%;min-width:120px;padding:18px;background:#23251D;display:flex;flex-direction:column;justify-content:center;gap:10px;">
+      <span style="display:inline-block;padding:4px 8px;background:#EEEFE9;color:#23251D;border-radius:4px;font-size:10px;font-weight:800;align-self:flex-start;"><span leaf="">{{NEXT标签}}</span></span>
       <p style="margin:0;font-size:13px;line-height:1.8;color:rgba(255,255,255,0.76);"><span leaf="">{{右侧说明}}</span></p>
     </section>
   </section>
@@ -788,10 +788,10 @@
 
 ```html
 <section style="margin-top:24px;">
-  <section style="background:#172554;border:1px solid #0F172A;padding:8px;box-sizing:border-box;border-radius:6px;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
+  <section style="background:#1E1F23;border:1px solid #23251D;padding:8px;box-sizing:border-box;border-radius:6px;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
     <section style="border:1px solid rgba(255,255,255,0.16);border-radius:4px;padding:20px 22px;">
-      <p style="margin:0 0 8px;font-size:10px;line-height:1.6;color:#94A3B8;letter-spacing:4px;font-weight:800;"><span leaf="">{{CLOSING标签}}</span></p>
-      <p style="margin:0;font-size:16px;line-height:1.9;color:#F8FAFC;font-weight:700;"><span leaf="">{{结尾金句}}</span></p>
+      <p style="margin:0 0 8px;font-size:10px;line-height:1.6;color:#A3A3A3;letter-spacing:4px;font-weight:800;"><span leaf="">{{CLOSING标签}}</span></p>
+      <p style="margin:0;font-size:16px;line-height:1.9;color:#FAFAFA;font-weight:700;"><span leaf="">{{结尾金句}}</span></p>
     </section>
   </section>
 </section>
@@ -809,10 +809,10 @@
 
 ```html
 <section style="margin-top:24px;">
-  <section style="background:#EFF6FF;border:1px solid #94A3B8;border-radius:6px;overflow:hidden;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
+  <section style="background:#EEEFE9;border:1px solid #BFC1B7;border-radius:6px;overflow:hidden;font-family:'IBM Plex Sans',-apple-system,sans-serif;">
     <section style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-      <p style="margin:0;font-size:13px;line-height:1.7;color:#0F172A;font-weight:700;"><span leaf="">{{摘要文字}}</span></p>
-      <span style="font-size:10px;color:#475569;font-weight:800;letter-spacing:2px;"><span leaf="">{{标签}}</span></span>
+      <p style="margin:0;font-size:13px;line-height:1.7;color:#23251D;font-weight:700;"><span leaf="">{{摘要文字}}</span></p>
+      <span style="font-size:10px;color:#65675E;font-weight:800;letter-spacing:2px;"><span leaf="">{{标签}}</span></span>
     </section>
   </section>
 </section>
@@ -829,9 +829,9 @@
 ```html
 <section style="margin-top:24px;">
   <section style="font-family:'IBM Plex Sans',-apple-system,sans-serif;">
-    <span style="display:inline-flex;align-items:center;gap:10px;padding:8px 12px;background:#EFF6FF;border:1px solid #94A3B8;border-radius:999px;">
-      <span style="width:22px;height:22px;border-radius:50%;background:#172554;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;"><span leaf="">{{头像字}}</span></span>
-      <span style="font-size:12px;color:#0F172A;font-weight:700;"><span leaf="">{{签名文字}}</span></span>
+    <span style="display:inline-flex;align-items:center;gap:10px;padding:8px 12px;background:#EEEFE9;border:1px solid #BFC1B7;border-radius:999px;">
+      <span style="width:22px;height:22px;border-radius:50%;background:#1E1F23;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;"><span leaf="">{{头像字}}</span></span>
+      <span style="font-size:12px;color:#23251D;font-weight:700;"><span leaf="">{{签名文字}}</span></span>
     </span>
   </section>
 </section>
@@ -850,19 +850,19 @@
   <section style="font-family:'IBM Plex Sans',-apple-system,sans-serif;">
     <section style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
       <section style="text-align:center;flex-shrink:0;">
-        <p style="margin:0;font-size:24px;font-weight:800;color:#0F172A;line-height:1;letter-spacing:-2px;"><span leaf="">///</span></p>
-        <p style="margin:0;font-size:8px;font-weight:700;color:#64748B;letter-spacing:2px;"><span leaf="">END</span></p>
+        <p style="margin:0;font-size:24px;font-weight:800;color:#23251D;line-height:1;letter-spacing:-2px;"><span leaf="">///</span></p>
+        <p style="margin:0;font-size:8px;font-weight:700;color:#9EA096;letter-spacing:2px;"><span leaf="">END</span></p>
       </section>
-      <span style="width:1px;height:36px;background:#94A3B8;flex-shrink:0;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
+      <span style="width:1px;height:36px;background:#BFC1B7;flex-shrink:0;display:inline-block;overflow:hidden;vertical-align:middle;font-size:0;line-height:0;"><span leaf="">&nbsp;</span></span>
       <section>
-        <p style="margin:0 0 1px;font-size:17px;font-weight:800;color:#0F172A;letter-spacing:0.2px;"><span leaf="">{{结尾标题}}</span></p>
-        <p style="margin:0;font-size:11px;font-weight:600;color:#475569;letter-spacing:1.2px;"><span leaf="">{{结尾说明}}</span></p>
+        <p style="margin:0 0 1px;font-size:17px;font-weight:800;color:#23251D;letter-spacing:0.2px;"><span leaf="">{{结尾标题}}</span></p>
+        <p style="margin:0;font-size:11px;font-weight:600;color:#65675E;letter-spacing:1.2px;"><span leaf="">{{结尾说明}}</span></p>
       </section>
     </section>
-    <p style="margin:0 0 14px;font-size:15px;line-height:1.9;text-align:justify;color:#334155;"><span leaf="">{{收尾段落1}}</span></p>
-    <p style="margin:0 0 14px;font-size:15px;line-height:1.9;text-align:justify;color:#334155;"><span leaf="">{{收尾段落2}}</span></p>
-    <section style="background:#EFF6FF;border-radius:6px;padding:16px 18px;border:1px solid #94A3B8;text-align:center;">
-      <p style="font-size:15px;color:#0F172A;margin:0;line-height:1.6;"><strong style="border-bottom:3px solid #E71438;"><span leaf="">{{最后总结}}</span></strong></p>
+    <p style="margin:0 0 14px;font-size:15px;line-height:1.9;text-align:justify;color:#4D4F46;"><span leaf="">{{收尾段落1}}</span></p>
+    <p style="margin:0 0 14px;font-size:15px;line-height:1.9;text-align:justify;color:#4D4F46;"><span leaf="">{{收尾段落2}}</span></p>
+    <section style="background:#EEEFE9;border-radius:6px;padding:16px 18px;border:1px solid #BFC1B7;text-align:center;">
+      <p style="font-size:15px;color:#23251D;margin:0;line-height:1.6;"><strong style="border-bottom:3px solid #ED7B2F;"><span leaf="">{{最后总结}}</span></strong></p>
     </section>
   </section>
 </section>
@@ -872,14 +872,14 @@
 
 ## 多行代码块 → 用通用增量库
 
-本主题不设专属多行代码块组件；Markdown 的三反引号围栏代码块直接用 `common-components.md` 的 1a 深色代码块（默认）或 1b 浅色代码块，左竖条/强调色换成本主题墨色 `#172554`；行内代码用本主题"文字强调 d"或组件 11。
+本主题不设专属多行代码块组件；Markdown 的三反引号围栏代码块直接用 `common-components.md` 的 1a 深色代码块（默认）或 1b 浅色代码块，左竖条/强调色换成本主题墨色 `#1E1F23`；行内代码用本主题"文字强调 d"或组件 11。
 
 ---
 
 ## 完整文章模板骨架
 
 ```html
-<section style="max-width:677px;margin:0 auto;padding:10px;box-sizing:border-box;background:#F8FBFF;color:#334155;font-family:'IBM Plex Sans',-apple-system,system-ui,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;line-height:1.75;">
+<section style="max-width:677px;margin:0 auto;padding:10px;box-sizing:border-box;background:#FDFDF8;color:#4D4F46;font-family:'IBM Plex Sans',-apple-system,system-ui,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;line-height:1.75;">
 
   <!-- 1. 头图卡（组件2 hero-card，唯一一处，不设 margin-top） -->
 
@@ -947,7 +947,7 @@
 
 ---
 
-## Markdown → 深蓝手记 映射规则
+## Markdown → 橄榄手记 映射规则
 
 | Markdown 元素 | 对应组件 | 说明 |
 |---|---|---|
@@ -961,7 +961,7 @@
 | `<u>下划线</u>` / `++文字++` | 文字强调 c 橙色下划线 | 次要强调（默认标记） |
 | `~~删除文字~~` | 文字强调 e 删除线旧词 | 常与新表述搭配用组件12 |
 | 行内 `` `code` `` / 技术名词/字段名 | 文字强调 d 行内代码标签 | 整句强调用组件11 |
-| ` ``` 多行代码块 ``` ` | 通用库1a深色/1b浅色 | 左竖条换本主题墨色 `#172554` |
+| ` ``` 多行代码块 ``` ` | 通用库1a深色/1b浅色 | 左竖条换本主题墨色 `#1E1F23` |
 | 无序/有序列表 | 组件13 无序列表（简单）/ 组件24 条目列表卡（需标题+说明两层） | |
 | 表格 | 组件22 精简对照表（≥2列数据对照）/ 组件21 对比摘要卡（二元对比） | 不用 `table`/`grid`，flex 仿表格 |
 | `![说明](图片)` | 组件19 图片卡 | 有说明才加 `<figcaption>` |

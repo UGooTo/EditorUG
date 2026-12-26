@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "EditorUG",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "identifier": "com.ugooto.md",
   "build": {
     "frontendDist": "../dist",
@@ -10,11 +10,15 @@
     "beforeBuildCommand": "npm run build"
   },
   "app": {
+    "withGlobalTauri": true,
     "windows": [
       {
         "title": "EditorUG",
-        "width": 800,
-        "height": 600,
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1120,
+        "minHeight": 720,
+        "center": true,
         "resizable": true,
         "fullscreen": false
       }

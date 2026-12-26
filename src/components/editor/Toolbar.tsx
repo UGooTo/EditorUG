@@ -75,15 +75,15 @@ export function Toolbar({ editor }: ToolbarProps) {
   ]
 
   return (
-    <div className="flex flex-wrap items-center gap-0.5 border-b border-app-border bg-app-surface px-2 py-1.5">
+    <div className="flex flex-wrap items-center gap-0.5 px-2.5 py-1.5" style={{ borderBottom: "1px solid var(--app-border)", background: "#fbfcff" }}>
       {tools.map((tool, i) => (
         <button key={i} onClick={tool.action} title={tool.title}
-          className={`flex h-7 min-w-7 items-center justify-center rounded px-1.5 text-[11px] font-medium transition ${
-            tool.active ? 'bg-app-accent text-white' : 'text-app-text-secondary hover:bg-app-hover'
+          className={`flex h-7 min-w-[28px] items-center justify-center rounded-lg px-1.5 text-[11px] font-medium transition ${
+            tool.active ? 'bg-app-accent text-white shadow-sm' : 'text-app-text-secondary hover:bg-app-hover hover:text-app-text'
           }`}
         >{tool.icon}</button>
       ))}
-      <span className="mx-1 h-5 w-px bg-app-border" />
+      <span className="divider-v mx-1" />
       <button
         onClick={() => {
           if (!getSecret('imgbb_api_key')) { setShowImgbbPrompt(true); return }
@@ -92,7 +92,7 @@ export function Toolbar({ editor }: ToolbarProps) {
         }}
         disabled={uploading}
         title="上传图片"
-        className="flex h-7 items-center gap-1 rounded-md border border-app-border bg-app-surface px-2 text-[11px] font-medium text-app-text-secondary transition hover:border-app-accent/30 hover:bg-app-accent-light hover:text-app-accent disabled:opacity-50"
+        className="flex h-7 items-center gap-1 rounded-lg border border-app-border bg-app-surface px-2 text-[11px] font-medium text-app-text-secondary transition hover:border-app-accent/30 hover:bg-app-accent-light hover:text-app-accent disabled:opacity-50"
       >
         {uploading ? (
           <svg className="h-3 w-3 animate-spin" viewBox="0 0 24 24" fill="none">
