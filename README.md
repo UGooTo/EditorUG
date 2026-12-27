@@ -149,6 +149,21 @@ EditorUG/
 - API Key、ImgBB Key、飞书 App 凭证与 Token 均经 AES 加密保存在本地 localStorage
 - 文章内容不上传服务器；仅在你主动操作时请求鱼骨API、你配置的图床，以及（点击发送时）飞书开放平台
 
+🤝 **联系我们**
+*   **邮箱**：dyc@ugooto.cn
+*   **Phoen**：190 06600 5584
+*   **WeChat**：yuguding
+  
+**个人号**
+
+<img src="https://image.zhongzhuan.chat/2026/09/7b00b5226149.png" width="320" />
+
+**加入技术交流群**
+
+<img src="https://chn.picui.cn/15274/2026/12/28/6b31443e5f584.png" width="320" />
+
+*   商务合作与技术交流，欢迎提交 Issues 或通过官网联系我们。
+
 ## 📄 开源协议
 
 本项目基于 [GNU AGPL-3.0](./LICENSE) 开源；Markdown 编辑器部分沿用 MIT 协议的 [Editor.md](https://github.com/pandao/editor.md)。
